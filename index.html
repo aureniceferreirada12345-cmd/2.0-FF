@@ -13,8 +13,8 @@ window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('pr
 window.__mfDiagShow=show})();
 </script>
 <meta name="mf-pix-url" content="https://lojaminefire.iuryv3286.workers.dev">
-<meta name="mf-version" content="3.4.34">
-<meta name="mf-notes" content="Versão 3.4.34: TEMPORADA 3 (todo mundo volta a patente zero) · MESTRE ganha camiseta, peitoral Almirante, avatar e banner novos · avatares e banners novos de OURO e DIAMANTE · itens antigos só pra quem já tem · Versão 3.4.33: emote da bandeira (0,2%) e skin Atleta Azul no Giro Top · Versão 3.4.32: camisas da LOUD e do Fluxo na Loja (1500 diamantes) · Versão 3.4.31: camisas do Palmeiras, Corinthians e Flamengo na Sorte Royale (5% cada) · Versão 3.4.30: ajustes no painel · Versão 3.4.29: ANTI-CHEAT de volta (selo do código, console, status impossíveis, robô, ban gravado no aparelho e no servidor) · Versão 3.4.28: emblema do passe 1 guardado na conta · boneco no meio do passe · PASSE MUSICAL (temporada 2 do passe, 50 níveis, novo layout, camisa da Argentina e emote do Jamal) com a skin DJ Rosa e o emblema da nota musical · emblema do passe antigo continua no perfil de quem pegou · Versão 3.4.27: skins de arma da Desert removidas, codeguin de skin de arma · enviar emote por ID no painel · skin Batman no painel · TEMPORADA 2 (patentes do zero · MESTRE 2400 · DESAFIANTE 5000), emote novo no DESAFIANTE, insígnias sem borda branca e placar sincronizado no multiplayer.">
+<meta name="mf-version" content="3.4.35">
+<meta name="mf-notes" content="Versão 3.4.35: ajustes no painel · Versão 3.4.34: TEMPORADA 3 (todo mundo volta a patente zero) · MESTRE ganha camiseta, peitoral Almirante, avatar e banner novos · avatares e banners novos de OURO e DIAMANTE · itens antigos só pra quem já tem · Versão 3.4.33: emote da bandeira (0,2%) e skin Atleta Azul no Giro Top · Versão 3.4.32: camisas da LOUD e do Fluxo na Loja (1500 diamantes) · Versão 3.4.31: camisas do Palmeiras, Corinthians e Flamengo na Sorte Royale (5% cada) · Versão 3.4.30: ajustes no painel · Versão 3.4.29: ANTI-CHEAT de volta (selo do código, console, status impossíveis, robô, ban gravado no aparelho e no servidor) · Versão 3.4.28: emblema do passe 1 guardado na conta · boneco no meio do passe · PASSE MUSICAL (temporada 2 do passe, 50 níveis, novo layout, camisa da Argentina e emote do Jamal) com a skin DJ Rosa e o emblema da nota musical · emblema do passe antigo continua no perfil de quem pegou · Versão 3.4.27: skins de arma da Desert removidas, codeguin de skin de arma · enviar emote por ID no painel · skin Batman no painel · TEMPORADA 2 (patentes do zero · MESTRE 2400 · DESAFIANTE 5000), emote novo no DESAFIANTE, insígnias sem borda branca e placar sincronizado no multiplayer.">
 <script data-ac="2" id="mfBoot">
 /* Carregador de atualização: abre a versão mais nova já baixada (guardada no aparelho) dentro de uma moldura de tela cheia.
    Se ela não ligar o jogo, desiste dela sozinho e volta para a versão que veio instalada — na hora ou na próxima vez que abrir. */
@@ -61,7 +61,7 @@ q.onsuccess=function(){try{var g=q.result.transaction('k').objectStore('k').get(
 <!--MFAC--><script id="mfAC">
 /* ===== MF-AC · ANTI-CHEAT · camadas independentes (cada uma com seu próprio código de banimento) ===== */
 (function(){'use strict';
-var SEAL='hht6a1ih3tfaj6lngqk5',SELF='3e2sv00czn1y3mc6r98ub',NSC='37';
+var SEAL='1wcrcbg20qojfl0rd8s3j',SELF='3e2sv00czn1y3mc6r98ub',NSC='37';
 var VER='ac3';
 /* ---- CONFIG: 'now' = ban imediato · 'sN' = ban após N ocorrências em 60s · 'log' = só avisa ---- */
 var CFG={enforce:true,   /* DIAGNOSTICO: false = nao bane, so mostra na tela qual detector disparou. Mude para true depois de testar. */
@@ -7749,6 +7749,7 @@ function panel(){
  +'<div class="v">CRIAR CODEGUIN DE SKIN (RESGATAR CÓDIGO)</div><div class="v" id="pncv">TOQUE NA SKIN PARA ESCOLHER</div><div id="pncg" style="flex:none;height:320px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;overflow-y:auto;box-sizing:border-box;background:#0b0912;border:3px solid #2c2540;padding:6px"></div><div class="v">OU ESCOLHA UM EMOTE (SE ESCOLHER, O CODEGUIN É DO EMOTE E NÃO DA SKIN)</div><select id="pnces"></select><input id="pncq" type="number" inputmode="numeric" placeholder="LIMITE DE PESSOAS QUE PODEM RESGATAR (1 A 10000)"><button id="pnck">GERAR CODEGUIN</button><div class="v" id="pncr" style="font-size:26px;color:#ffc107;letter-spacing:.12em;-webkit-user-select:text;user-select:text;word-break:break-all"></div><button class="g" id="pncc">COPIAR CÓDIGO</button>'
  +'<div class="v">ENVIAR EMOTE</div><input id="pnei" type="text" inputmode="numeric" placeholder="ID DO JOGADOR (6 A 10 NÚMEROS)"><select id="pnes"></select><button id="pnek">ENVIAR EMOTE</button>'
  +'<div class="v">BANIR JOGADOR</div><input id="pnbi" type="text" inputmode="numeric" placeholder="ID DO JOGADOR (6 A 10 NÚMEROS)"><input id="pnbd" type="number" inputmode="numeric" placeholder="DIAS DE SUSPENSÃO (VAZIO = PERMANENTE)"><input id="pnbp" type="password" placeholder="SENHA DO BAN" autocomplete="off"><div class="r"><button id="pnby">BANIR</button><button class="g" id="pnbn">DESBANIR</button></div>'
+ +'<div class="v">DESBANIR TODOS OS JOGADORES</div><button id="pnbua">DESBANIR TODOS</button>'
  +'<div class="v">GUILDA (ID G123456 OU NOME)</div><input id="pngq" type="text" placeholder="ID OU NOME DA GUILDA"><input id="pngh" type="number" inputmode="numeric" placeholder="HONRA (use - para tirar)"><button id="pngha">ADICIONAR HONRA</button><input id="pngm" type="number" inputmode="numeric" placeholder="MÁXIMO DE MEMBROS (1 A 100)"><button id="pngmx">DEFINIR MEMBROS</button><input id="pngn" type="text" maxlength="140" placeholder="AVISO PARA A GUILDA"><button id="pngnt">ENVIAR AVISO</button><input id="pngr" type="text" inputmode="numeric" placeholder="ID DO JOGADOR A REMOVER DA GUILDA"><button id="pngrm">REMOVER DA GUILDA</button>'
 +'<div class="v" id="pnlu">LUANA</div><div id="pnluB" style="display:flex;flex-direction:column;gap:10px"></div>'
 +'<button id="pnod" style="display:none;flex:none"></button>'
@@ -7843,6 +7844,27 @@ function panel(){
    m.textContent=(perm?'BANIDO ':'SUSPENSO POR '+d+' DIA(S) ')+id+' ✔'}).catch(function(e){m.textContent=perr(e)})};
  o.querySelector('#pnbn').onclick=function(){var id=bid();if(!id)return;if(!bpass())return;var S=S0();if(!S){m.textContent='SEM CONEXÃO ONLINE';return}
   S.child('banned/'+id).remove().then(function(){return S.child('ips/'+id+'/h').once('value').then(function(s){var hh=s.val();if(hh)return S.child('ipbanned/'+hh).remove()}).catch(function(){})}).then(function(){o.querySelector('#pnbi').value='';o.querySelector('#pnbp').value='';m.textContent='DESBANIDO '+id+' ✔'}).catch(function(e){m.textContent=perr(e)})};
+ var uaT=0;
+ o.querySelector('#pnbua').onclick=function(){var b=this;
+  if(!uaT){if(!o.querySelector('#pnbp').value){m.textContent='DIGITE A SENHA DO BAN NO CAMPO ACIMA';return}
+   if(!bpass())return;b.textContent='TOQUE DE NOVO PARA CONFIRMAR';m.textContent='ISSO TIRA O BAN DE TODOS OS JOGADORES. CONFIRME EM 6S';
+   uaT=setTimeout(function(){uaT=0;b.textContent='DESBANIR TODOS'},6000);return}
+  clearTimeout(uaT);uaT=0;b.textContent='DESBANIR TODOS';
+  var S=S0();if(!S){m.textContent='SEM CONEXÃO ONLINE';return}
+  m.textContent='BUSCANDO BANIDOS…';
+  var one=function(p){return p.then(function(){return 1},function(){return 0})};
+  Promise.all([S.child('banned').once('value'),S.child('ipbanned').once('value')]).then(function(r){
+   var ids=[],ips=[];r[0].forEach(function(x){ids.push(x.key)});r[1].forEach(function(x){ips.push(x.key)});
+   var jobs=ids.map(function(k){return one(S.child('banned/'+k).remove())}).concat(ips.map(function(k){return one(S.child('ipbanned/'+k).remove())}));
+   var ac=null;try{if(window.firebase&&firebase.apps&&firebase.apps.length)ac=firebase.database().ref('ac/ban')}catch(e){}
+   var acj=ac?ac.once('value').then(function(s){var q=[];s.forEach(function(x){q.push(one(ac.child(x.key).remove()))});return Promise.all(q)}).catch(function(){return[]}):Promise.resolve([]);
+   m.textContent='REMOVENDO '+jobs.length+'…';
+   return Promise.all([Promise.all(jobs),acj]).then(function(z){
+    var ok=0;z[0].forEach(function(v){ok+=v});var bad=z[0].length-ok;
+    o.querySelector('#pnbp').value='';
+    if(!z[0].length&&!z[1].length){m.textContent='NINGUÉM ESTAVA BANIDO';return}
+    m.textContent='DESBANIDOS: '+ok+' DE '+z[0].length+(bad?' ('+bad+' FALHARAM, VEJA AS REGRAS DO SERVIDOR)':' ✔')})
+  }).catch(function(e){m.textContent=perr(e)})};
  function gfind(){var S=S0(),q=String(o.querySelector('#pngq').value||'').trim();
   if(!S)return Promise.reject('SEM CONEXÃO ONLINE');if(!q)return Promise.reject('DIGITE O ID OU O NOME DA GUILDA');
   if(/^G\d{6}$/i.test(q)){var g=q.toUpperCase();return S.child('guilds/'+g).once('value').then(function(s){if(!s.exists())throw 'GUILDA NÃO ENCONTRADA';return g})}
