@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Influencer · Mine Fire</title>
+<style>
+:root{--ink:#0d0b14;--pan:#17141f;--line:#2c2540;--gold:#ffc107;--mint:#3ddc84;--red:#ff6a6a;--tx:#f2f0f7;--mu:#9a98a8;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#2a1f4d,var(--ink) 70%);color:var(--tx);font:16px/1.35 "Arial Black",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+h1{margin:0 0 4px;font-size:22px;color:var(--gold);text-shadow:2px 2px 0 #000}
+.sub{color:var(--mu);font-size:12px;margin:0 0 16px}
+label{display:block;margin:12px 0 5px;font-size:12px;color:var(--mu)}
+input,select{width:100%;padding:13px 12px;background:#0b0912;color:var(--tx);border:3px solid var(--line);border-radius:0;font:inherit;font-size:16px;outline:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{font:inherit;font-size:16px;color:#1a1208;background:linear-gradient(#ffe370,#ffb800 55%,#f29c00);border:0;border-bottom:6px solid #c47a00;padding:13px 16px;cursor:pointer;border-radius:0}
+button:active{transform:translateY(2px);border-bottom-width:4px}
+button:disabled{opacity:.5}
+button.g{background:#3a3447;color:#fff;border-bottom-color:#22222c}
+.card{background:var(--pan);border:3px solid var(--line);border-bottom-width:6px;padding:14px;margin-top:14px}
+.tag{display:flex;align-items:center;gap:10px;background:#0b0912;border:3px solid var(--gold);padding:8px 12px;margin:0 0 14px}
+.tag span{font-size:11px;color:var(--mu);flex:none}
+.tag input{border:0;background:none;padding:4px 0;font-size:20px;color:var(--gold)}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1}
+.tabs button.on{background:linear-gradient(#ffe370,#ffb800 55%,#f29c00);color:#1a1208;border-bottom-color:#c47a00}
+.tabs button:not(.on){background:#3a3447;color:#fff;border-bottom-color:#22222c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{min-height:1.3em;margin-top:10px;font-size:13px}.ok{color:var(--mint)}.er{color:var(--red)}
+.st{font-size:11px;color:var(--mu);margin-top:16px}.st b{color:var(--mint)}.st b.off{color:var(--red)}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border-top:2px solid var(--line);padding:10px 0}
+.row:first-child{border-top:0}.row small{color:var(--mu);font-size:11px}
+.row .acts{grid-column:1/-1;display:flex;gap:8px}.row .acts button{flex:1;padding:9px;font-size:14px}
+.mask{letter-spacing:.3em;color:var(--mint)}
+.empty{color:var(--mu);font-size:12px;padding:6px 0}
+</style><link rel="manifest" href="mf-inf.webmanifest"><meta name="theme-color" content="#ffb800"><link rel="icon" href="ic-inf-192.png"><link rel="apple-touch-icon" href="ic-inf-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MF Influ"></head><body>
+
+<div id="lock" class="wrap" style="padding-top:12vh">
+ <h1>Painel Influencer</h1><p class="sub">Digite a senha para entrar.</p>
+ <label for="pw">Senha</label>
+ <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+ <div style="margin-top:14px"><button id="go">Entrar</button></div>
+ <div id="lm" class="msg er"></div>
+</div>
+
+<div id="app" class="wrap" hidden>
+ <h1>Painel Influencer</h1><p class="sub">Gere códigos e envie presentes.</p>
+ <div class="tag"><span>Influencer</span><input id="nm" maxlength="24" placeholder="Nome" autocomplete="off"></div>
+ <div class="tabs"><button id="t1" class="on">Presente</button><button id="t2">Código</button></div>
+
+ <section id="p1" class="card">
+  <div class="two">
+   <div><label for="gk">Tipo</label><select id="gk"><option value="d">Diamantes</option><option value="o">Ouro</option></select></div>
+   <div><label for="gq">Quantidade</label><input id="gq" type="number" inputmode="numeric" min="1" max="1000000" placeholder="1 a 1.000.000"></div>
+  </div>
+  <label for="gt">ID do jogador</label><input id="gt" inputmode="numeric" maxlength="10" placeholder="6 a 10 números" autocomplete="off">
+  <label for="gf">ID do remetente (conta com 7+ dias)</label><input id="gf" inputmode="numeric" maxlength="10" placeholder="Sua conta antiga" autocomplete="off">
+  <div style="margin-top:14px"><button id="sg">Enviar presente</button></div>
+  <div id="gm" class="msg"></div>
+  <div id="lg"></div>
+ </section>
+
+ <section id="p2" class="card" hidden>
+  <div class="two">
+   <div><label for="ck">Tipo</label><select id="ck"><option value="d">Diamantes</option><option value="o">Ouro</option></select></div>
+   <div><label for="cq">Quantidade</label><input id="cq" type="number" inputmode="numeric" min="1" max="1000000" placeholder="1 a 1.000.000"></div>
+  </div>
+  <label for="cu">Quantos usos</label><input id="cu" type="number" inputmode="numeric" min="1" max="1000" value="1">
+  <div style="margin-top:14px"><button id="sc">Gerar código</button></div>
+  <div id="cm" class="msg"></div>
+  <p class="sub" style="margin:8px 0 0">O código nunca aparece na tela. Copie ou envie na hora: depois de recarregar a página ele não pode ser recuperado.</p>
+  <div id="cl"></div>
+ </section>
+
+ <div class="st">Conexão: <b id="cs" class="off">Desconectado</b></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+(function(){'use strict';
+var CFG={"apiKey": "AIzaSyD0B9Mqv9DhupMOuKw7e-9JvaXzjRXdmEk", "authDomain": "mine-fire-e20fc.firebaseapp.com", "databaseURL": "https://mine-fire-e20fc-default-rtdb.firebaseio.com", "projectId": "mine-fire-e20fc", "storageBucket": "mine-fire-e20fc.firebasestorage.app", "messagingSenderId": "336908586573", "appId": "1:336908586573:web:036f68d3c69e6b12301604"},HASH='25c4b4a57ea9013891d2825e114fcdd7590efa2bbedabc1ba8fda14b5a252aaf';
+function rr(x,n){return(x>>>n)|(x<<(32-n))}
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha(m){var b=unescape(encodeURIComponent(m)),l=b.length,i,j,w=[],n=(((l+8)>>6)+1)<<4,h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+for(i=0;i<n;i++)w[i]=0;
+for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+w[l>>2]|=0x80<<(24-(l%4)*8);w[n-1]=l*8;
+for(i=0;i<n;i+=16){var v=h.slice(),x=[];
+for(j=0;j<64;j++){
+if(j<16)x[j]=w[i+j]|0;else{var s0=rr(x[j-15],7)^rr(x[j-15],18)^(x[j-15]>>>3),s1=rr(x[j-2],17)^rr(x[j-2],19)^(x[j-2]>>>10);x[j]=(x[j-16]+s0+x[j-7]+s1)|0}
+var S1=rr(v[4],6)^rr(v[4],11)^rr(v[4],25),ch=(v[4]&v[5])^(~v[4]&v[6]),t1=(v[7]+S1+ch+K[j]+x[j])|0,S0=rr(v[0],2)^rr(v[0],13)^rr(v[0],22),mj=(v[0]&v[1])^(v[0]&v[2])^(v[1]&v[2]),t2=(S0+mj)|0;
+v=[(t1+t2)|0,v[0],v[1],v[2],(v[3]+t1)|0,v[4],v[5],v[6]]}
+for(j=0;j<8;j++)h[j]=(h[j]+v[j])|0}
+return h.map(function(x){return('00000000'+(x>>>0).toString(16)).slice(-8)}).join('')}
+var $=function(s){return document.querySelector(s)};
+var db=null,fails=0,lockUntil=0,codes=[],AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function say(id,t,c){var e=$(id);e.textContent=t;e.className='msg '+(c||'')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lim(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r('timeout')},ms)})])}
+function perm(e){return /permission|denied/i.test(String(e&&(e.code||e.message)||e))}
+function unlock(){
+ var now=Date.now();
+ if(now<lockUntil){say('#lm','Aguarde '+Math.ceil((lockUntil-now)/1000)+'s','er');return}
+ if(sha('mfpanel|'+$('#pw').value)===HASH){$('#lock').hidden=true;$('#app').hidden=false;$('#pw').value='';boot();return}
+ if(++fails>=5){fails=0;lockUntil=now+60000;say('#lm','Muitas tentativas. Aguarde 60s.','er')}else say('#lm','Senha incorreta.','er')}
+$('#go').onclick=unlock;
+$('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+function conn(t,on){var e=$('#cs');e.textContent=t;e.className=on?'':'off'}
+function boot(){
+ $('#nm').value=ls('pi_nm')||'';$('#gf').value=ls('pi_from')||'';drawLog();drawCodes();
+ try{if(!firebase.apps.length)firebase.initializeApp(CFG);db=firebase.database().ref('social');
+  firebase.auth().signInAnonymously().then(function(){conn('Online',1)},function(){conn('Online sem login (depende das regras)',1)})}
+ catch(e){conn('Sem conexão. Abra o painel por um endereço https://',0)}}
+$('#nm').addEventListener('input',function(){ls('pi_nm',this.value.trim())});
+function tab(n){$('#p1').hidden=n!==1;$('#p2').hidden=n!==2;$('#t1').className=n===1?'on':'';$('#t2').className=n===2?'on':''}
+$('#t1').onclick=function(){tab(1)};$('#t2').onclick=function(){tab(2)};
+function need(){var n=$('#nm').value.trim();return n}
+function kind(k){return k==='o'?'Ouro':'Diamantes'}
+function getLog(){try{return JSON.parse(ls('pi_log')||'[]')}catch(e){return[]}}
+function drawLog(){var a=getLog(),h='';
+ if(!a.length){$('#lg').innerHTML='<div class="empty">Nenhum presente enviado ainda.</div>';return}
+ a.forEach(function(x){h+='<div class="row"><div>'+esc(x.nm)+' → '+esc(x.to)+'<br><small>'+esc(new Date(x.t).toLocaleString('pt-BR'))+'</small></div><div>'+esc(x.n.toLocaleString('pt-BR'))+' '+esc(kind(x.k))+'</div></div>'});
+ $('#lg').innerHTML='<label>Últimos envios</label>'+h}
+$('#sg').onclick=function(){
+ var nm=need(),to=$('#gt').value.trim(),from=$('#gf').value.trim(),n=Math.floor(+$('#gq').value),k=$('#gk').value,b=this;
+ if(!nm)return say('#gm','Escreva o nome do influencer.','er');
+ if(!/^\d{6,10}$/.test(to))return say('#gm','ID do jogador inválido (6 a 10 números).','er');
+ if(!/^\d{6,10}$/.test(from)||from===to)return say('#gm','ID do remetente inválido. Use uma conta com 7+ dias, diferente do jogador.','er');
+ if(!(n>=1&&n<=1e6))return say('#gm','Quantidade de 1 a 1.000.000.','er');
+ if(!db)return say('#gm','Sem conexão com o servidor.','er');
+ ls('pi_from',from);b.disabled=true;say('#gm','Enviando…');
+ lim(db.child('gifts/'+to).push().set({a:n,t:Date.now(),k:k,f:from,inf:1,adm:1}).then(function(){return'ok'},function(e){return perm(e)?'perm':'err'}),9000).then(function(r){
+  b.disabled=false;
+  if(r==='ok'){var a=getLog();a.unshift({nm:nm,to:to,n:n,k:k,t:Date.now()});ls('pi_log',JSON.stringify(a.slice(0,20)));drawLog();say('#gm',n.toLocaleString('pt-BR')+' '+kind(k)+' enviado para '+to+'.','ok')}
+  else if(r==='perm')say('#gm','O servidor recusou o envio. Confira as regras do Firebase.','er');
+  else say('#gm','Não foi possível enviar agora. Tente de novo.','er')})};
+function rnd(n){var u=new Uint8Array(n),s='';crypto.getRandomValues(u);for(var i=0;i<n;i++)s+=AL[u[i]%AL.length];return s}
+function drawCodes(){var h='';
+ if(!codes.length){$('#cl').innerHTML='<div class="empty">Nenhum código gerado nesta sessão.</div>';return}
+ codes.forEach(function(c,i){h+='<div class="row"><div>'+esc(c.nm)+'<br><small>'+esc(c.n.toLocaleString('pt-BR'))+' '+esc(kind(c.k))+' · '+c.max+' uso(s)</small></div><div class="mask">••••••••••</div><div class="acts"><button class="g" data-a="c" data-i="'+i+'">Copiar</button><button data-a="s" data-i="'+i+'">Enviar</button></div></div>'});
+ $('#cl').innerHTML='<label>Códigos desta sessão</label>'+h}
+function copy(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return 1},function(){return 0});
+ try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();return Promise.resolve(ok?1:0)}catch(e){return Promise.resolve(0)}}
+$('#cl').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var c=codes[+b.dataset.i];if(!c)return;
+ if(b.dataset.a==='c')copy(c.code).then(function(ok){say('#cm',ok?'Código de '+c.nm+' copiado.':'Não foi possível copiar. Use Enviar.',ok?'ok':'er')});
+ else{var t='Seu código do Mine Fire: '+c.code;
+  if(navigator.share)navigator.share({text:t}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}});
+$('#sc').onclick=function(){
+ var nm=need(),n=Math.floor(+$('#cq').value),u=Math.floor(+$('#cu').value),k=$('#ck').value,b=this;
+ if(!nm)return say('#cm','Escreva o nome do influencer.','er');
+ if(!(n>=1&&n<=1e6))return say('#cm','Quantidade de 1 a 1.000.000.','er');
+ if(!(u>=1&&u<=1000))return say('#cm','Usos de 1 a 1.000.','er');
+ if(!db)return say('#cm','Sem conexão com o servidor.','er');
+ var code='MF'+rnd(8),key=sha('mfinf|'+code).slice(0,40);
+ b.disabled=true;say('#cm','Gerando…');
+ lim(db.child('infcode/'+key).set({n:nm,k:k,a:n,max:u,used:0,t:Date.now()}).then(function(){return'ok'},function(e){return perm(e)?'perm':'err'}),9000).then(function(r){
+  b.disabled=false;
+  if(r==='ok'){codes.unshift({nm:nm,k:k,n:n,max:u,code:code});drawCodes();say('#cm','Código de '+nm+' criado. Copie ou envie agora.','ok')}
+  else if(r==='perm')say('#cm','O servidor recusou. Confira as regras do Firebase.','er');
+  else say('#cm','Não foi possível criar agora. Tente de novo.','er')})};
+})();
+</script>
+<script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-mf.js')}catch(e){}</script></body></html>

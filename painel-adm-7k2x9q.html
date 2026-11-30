@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mine Fire Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050507;color:#fff;font-family:Silkscreen,"Arial Black",Arial,sans-serif;text-transform:uppercase;padding:16px;display:flex;justify-content:center}
+.bx{width:100%;max-width:520px;background:#0c0c10;border:3px solid #e5121a;border-radius:10px;padding:0 14px 14px;display:flex;flex-direction:column;gap:10px;align-self:flex-start}
+.tt{margin:0 -14px;background:linear-gradient(#ff2a31,#c70d14);padding:12px 14px;border-radius:7px 7px 0 0;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+section{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+h2{margin:0;color:#ff6b70;border-top:2px solid #e5121a;padding-top:10px;font-size:13px;font-weight:400}
+input,select{font:inherit;font-size:16px;padding:10px;background:#08080b;border:2px solid #3a1d20;border-radius:6px;color:#fff;width:100%;outline:none}
+input:focus,select:focus{border-color:#e5121a}
+button{font:inherit;font-size:14px;padding:10px;background:#e5121a;color:#fff;border:0;border-bottom:4px solid #8e0a10;border-radius:7px;cursor:pointer}
+button.g{background:#2a2a33;border-bottom-color:#15151b}
+button:disabled{opacity:.5}
+button:focus-visible{outline:2px solid #ffc107}
+.r{display:flex;gap:8px}.r>*{flex:1;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{flex:1 1 auto;background:#1a1a22;color:#cfcfd8;border-bottom:3px solid #3a0d10}
+.tabs button.on{background:#e5121a;color:#fff}
+.v{font-size:12px;color:#b4b3c0;line-height:1.5}
+.vrow{display:flex;align-items:center;gap:8px;background:#08080b;border:2px solid #3a1d20;border-radius:6px;padding:8px;font-size:13px}
+.vrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vrow b{color:#ff6b70;font-weight:400}
+#msg{position:sticky;bottom:0;background:#0c0c10;color:#ffc107;font-size:14px;min-height:2.4em;padding:8px 0;line-height:1.4}
+.pk{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto;border:2px solid #3a1d20;border-radius:6px;padding:4px;background:#08080b}
+.pk div{padding:8px;font-size:12px;border:2px solid transparent;border-radius:5px;cursor:pointer;display:flex;gap:8px;align-items:center;line-height:1.3}
+.pk div::before{content:"";flex:none;width:14px;height:14px;border:2px solid #5a2a2e;border-radius:3px}
+.pk div.on{background:#2a0b0e;border-color:#e5121a}
+.pk div.on::before{background:#ffc107;border-color:#ffc107}
+.code{font-size:26px;color:#ffc107;letter-spacing:.12em;text-align:center;user-select:text}
+</style>
+<link rel="manifest" href="mf-adm.webmanifest"><meta name="theme-color" content="#c70d14"><link rel="icon" href="ic-adm-192.png"><link rel="apple-touch-icon" href="ic-adm-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MF Admin"></head>
+<body>
+<main class="bx">
+<div class="tt"><span>PAINEL ADMIN</span><button class="g" id="out" hidden>SAIR</button></div>
+<div class="v" id="st">CONECTANDO…</div>
+
+<section id="sLogin">
+<h2>CONTA DE ADMINISTRADOR</h2>
+<input id="lem" type="email" autocomplete="email" placeholder="E-MAIL" style="text-transform:none">
+<input id="lpw" type="password" autocomplete="current-password" placeholder="SENHA DA CONTA">
+<button id="lin">ENTRAR COM E-MAIL</button>
+<button class="g" id="lgo">ENTRAR COM GOOGLE</button>
+</section>
+
+<section id="sPass" hidden>
+<h2>SENHA DO PAINEL</h2>
+<input id="ppw" type="password" autocomplete="off" placeholder="SENHA DO PAINEL">
+<button id="pok">ABRIR PAINEL</button>
+</section>
+
+<section id="sPanel" hidden>
+<div class="tabs" id="tabs"></div>
+
+<section data-tab="VERIFICADOS">
+<input id="vid" inputmode="numeric" placeholder="ID DO JOGADOR (6 A 10 NÚMEROS)">
+<select id="vtier"><option value="2">SELO 1 · INICIANTE</option><option value="3">SELO 2 · DESTAQUE</option><option value="1">SELO 3 · ELITE</option><option value="4">SELO 4 · LENDÁRIO</option></select>
+<div class="r"><button id="vadd">DAR VERIFICADO</button><button class="g" id="vdel">TIRAR</button></div>
+<button class="g" id="vlistb">VER TODOS OS VERIFICADOS</button>
+<div id="vlist" style="display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto"></div>
+<button class="g" id="vall">REMOVER TODOS OS VERIFICADOS</button>
+</section>
+
+<section data-tab="ENVIAR">
+<h2>SEU ID NO JOGO (REMETENTE)</h2>
+<input id="me" inputmode="numeric" placeholder="SEU ID">
+<h2>JOGADOR QUE VAI RECEBER</h2>
+<input id="to" inputmode="numeric" placeholder="ID DO JOGADOR">
+<h2>DIAMANTES</h2>
+<input id="dq" type="number" inputmode="numeric" placeholder="QUANTIDADE (1 A 1.000.000)">
+<button id="dsend">ENVIAR DIAMANTES</button>
+<h2>SKIN, EMOTE OU SKIN DE ARMA</h2>
+<select id="item"></select>
+<button id="isend">ENVIAR ITEM</button>
+<h2>CRIAR CODEGUIN DO ITEM ESCOLHIDO ACIMA</h2>
+<input id="clim" type="number" inputmode="numeric" placeholder="LIMITE DE PESSOAS (1 A 10000)">
+<button id="cgen">GERAR CODEGUIN</button>
+<div class="code" id="ccode"></div>
+</section>
+
+<section data-tab="DESBLOQUEAR">
+<h2>SEU ID</h2>
+<input id="me2" inputmode="numeric" placeholder="SEU ID">
+<h2>ID DA PESSOA</h2>
+<input id="to2" inputmode="numeric" placeholder="ID DA PESSOA (VAZIO = SEU ID)">
+<div class="v">TOQUE NOS ITENS PARA ESCOLHER. SEM NENHUM MARCADO, O BOTÃO ENVIA TUDO.</div>
+<h2>EMOTES</h2>
+<div class="pk" id="pk_e"></div>
+<button id="uemote">DESBLOQUEAR TODOS OS EMOTES</button>
+<h2>SKINS</h2>
+<input id="pks" placeholder="BUSCAR SKIN (EX: NARUTO, CAMISA)" style="text-transform:none">
+<div class="pk" id="pk_s"></div>
+<button id="uskin">DESBLOQUEAR TODAS AS SKINS</button>
+<button class="g" id="uclr">LIMPAR SELEÇÃO</button>
+<div class="v">TOQUE DUAS VEZES NO BOTÃO PARA CONFIRMAR ENVIO DE TUDO.</div>
+</section>
+
+<section data-tab="BAN">
+<input id="bid" inputmode="numeric" placeholder="ID DO JOGADOR">
+<input id="bdays" type="number" inputmode="numeric" placeholder="DIAS (VAZIO = PERMANENTE)">
+<input id="bpw" type="password" autocomplete="off" placeholder="SENHA DO BAN">
+<div class="r"><button id="ban">BANIR</button><button class="g" id="unban">DESBANIR</button></div>
+<button class="g" id="ucode">GERAR DESBAN (CÓDIGO)</button>
+<div class="code" id="ucodev"></div>
+<h2>TODOS OS JOGADORES (USA A SENHA DO BAN)</h2>
+<button id="uall">DESBANIR TODOS</button>
+</section>
+
+<section data-tab="GUILDA">
+<input id="gq" placeholder="ID (G123456) OU NOME DA GUILDA">
+<input id="gh" type="number" placeholder="HONRA (USE - PARA TIRAR)"><button id="ghb">ADICIONAR HONRA</button>
+<input id="gm" type="number" placeholder="MÁXIMO DE MEMBROS (1 A 100)"><button id="gmb">DEFINIR MEMBROS</button>
+<input id="gn" maxlength="140" placeholder="AVISO PARA A GUILDA"><button id="gnb">ENVIAR AVISO</button>
+<input id="gr" inputmode="numeric" placeholder="ID DO JOGADOR A REMOVER"><button id="grb">REMOVER DA GUILDA</button>
+</section>
+
+<section data-tab="SISTEMA">
+<h2>MANUTENÇÃO</h2>
+<div class="v" id="mtInfo"></div><button id="mtb">…</button>
+<h2>ATUALIZAÇÃO (APK)</h2>
+<div class="v" id="upInfo"></div>
+<input id="uver" maxlength="20" placeholder="VERSÃO (EX: 3.4.74)">
+<input id="ulink" placeholder="LINK DO APK (HTTPS)" style="text-transform:none">
+<input id="ufile" type="file" accept=".apk">
+<button id="upub">PUBLICAR ATUALIZAÇÃO</button>
+<button class="g" id="uoff">REMOVER AVISO DE ATUALIZAÇÃO</button>
+<h2>VERSÃO DESATUALIZADA (MANDA OS JOGADORES AO DISCORD)</h2>
+<input id="odver" value="3.4.74" placeholder="VERSÃO ATUAL DO JOGO">
+<div class="v" id="odInfo"></div><button id="odb">…</button>
+</section>
+</section>
+
+<div id="msg" role="status" aria-live="polite"></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+(function(){'use strict';
+var CFG={apiKey:"AIzaSyD0B9Mqv9DhupMOuKw7e-9JvaXzjRXdmEk",authDomain:"mine-fire-e20fc.firebaseapp.com",databaseURL:"https://mine-fire-e20fc-default-rtdb.firebaseio.com",projectId:"mine-fire-e20fc",storageBucket:"mine-fire-e20fc.firebasestorage.app",messagingSenderId:"336908586573",appId:"1:336908586573:web:036f68d3c69e6b12301604"};
+function sha(s){var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2],
+H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],b=unescape(encodeURIComponent(s)),l=b.length,i,j,w=[];
+b+=String.fromCharCode(128);while(b.length%64!==56)b+=String.fromCharCode(0);
+var bl=l*8;b+=String.fromCharCode(0,0,0,0,(bl>>>24)&255,(bl>>>16)&255,(bl>>>8)&255,bl&255);
+function R(x,n){return(x>>>n)|(x<<(32-n))}
+for(i=0;i<b.length;i+=64){for(j=0;j<16;j++)w[j]=(b.charCodeAt(i+j*4)<<24)|(b.charCodeAt(i+j*4+1)<<16)|(b.charCodeAt(i+j*4+2)<<8)|b.charCodeAt(i+j*4+3);
+for(j=16;j<64;j++){var s0=R(w[j-15],7)^R(w[j-15],18)^(w[j-15]>>>3),s1=R(w[j-2],17)^R(w[j-2],19)^(w[j-2]>>>10);w[j]=(w[j-16]+s0+w[j-7]+s1)|0}
+var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+for(j=0;j<64;j++){var S1=R(e,6)^R(e,11)^R(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+w[j])|0,S0=R(a,2)^R(a,13)^R(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+return H.map(function(x){return('00000000'+(x>>>0).toString(16)).slice(-8)}).join('')}
+var SALT='0224ee2480496a41',HASH='da20d0dfb50ed6f8365f84655d2aac462b58d0fbf0e8851459e76faaced7302a',BSALT='ce31f2922da9b382',BHASH='7369dd399bbdea2100664502ab451bb40c3b5c54b0c2d13d094a98f7a5bd6a64';
+var ADH=["8f90573523cd3c50acd6f0733009a40092d9ff30f35452b23135f1fd4b802519","a0f8ee483b3a84a427b33a5e20230b8865889cb4fb38a881eaa9cafbab6e5dcf","70e5f78990c18afd54a86db60957184ebd21f31668401c45e40559bb82b7a890","0c733aced296a65e688cb3cb9b52e47983f6a34c517af7e77e97251718460a20","5285d2f9313289e55b4446aea99ef3b0f7a83ef79de20008667e48e4f950da8c","f14b4fa2c70d11950f534f72c2f0a59de8e75a132ebae7f9d288300ce113be92"],ADS='b7e41d9a30c85f26';
+var ITEMS=[["EMOTES", "e", [["flag", "BANDEIRA PIRATA"], ["dab", "DAB"], ["shootdance", "DANÇA DO TIRO"], ["dangerous", "JOGO PERIGOSO"], ["slam", "PANCADA FURIOSA"], ["jamal", "PASSINHO DO JAMAL"], ["saltoninja", "SALTO NINJA"], ["iury", "GIRO DO IURY"]]], ["SKINS DE ARMA", "w", [["umpnatal", "UMP NATALINA"], ["umpiury", "UMP IURY"]]], ["SKINS E PEÇAS", "s", [[0, "TRAJE · Palhaço do Caos"], [1, "TRAJE · Skin Vermelha"], [2, "TRAJE · Skin Roxa"], [3, "TRAJE · Skin Azul Neon"], [4, "TRAJE · Skin Amarela"], [21, "TRAJE · Palhaço Dourado"], [22, "TRAJE · Palhaço Venenoso"], [23, "TRAJE · Palhaço Carniceiro"], [24, "TRAJE · Palhaço do Pesadelo"], [25, "TRAJE · Dino Verde"], [34, "TRAJE · Papai Noel"], [35, "TRAJE · Samurai Oni"], [36, "TRAJE · Ciborgue Sombrio"], [37, "TRAJE · Agente Azul"], [39, "TRAJE · Naruto"], [41, "TRAJE · Boneco de Neve"], [26, "TRAJE · Assassino Carmesim"], [27, "TRAJE · Ninja Sombrio"], [28, "TRAJE · Ninja Neon"], [29, "TRAJE · Ninja Branco"], [30, "TRAJE · Palhaço Verde"], [31, "TRAJE · Palhaço Azul"], [32, "TRAJE · Palhaço Amarelo"], [33, "TRAJE · Palhaço Vermelho"], [40, "TRAJE · Batman"], [43, "TRAJE · DJ Rosa"], [44, "TRAJE · Luana"], [45, "TRAJE · Juan"], [42, "TRAJE · Feiticeiro Branco"], [46, "TRAJE · Atleta Azul"], [47, "TRAJE · Sasuke"], [48, "TRAJE · Sakura"], [49, "TRAJE · Kakashi"], [51, "TRAJE · Steampunk"], [50, "TRAJE · Maxim"], [52, "TRAJE · Alok"], [530, "TRAJE · Lerdeza"], [54, "TRAJE · Azul Ártico"], [531, "CHAPÉU · LERDEZA · CHAPÉU"], [500, "CHAPÉU · NARUTO · CHAPÉU"], [506, "CHAPÉU · SASUKE · CHAPÉU"], [512, "CHAPÉU · SAKURA · CHAPÉU"], [518, "CHAPÉU · KAKASHI · CHAPÉU"], [1001, "CHAPÉU · Chapéu Vermelha"], [1002, "CHAPÉU · Chapéu Roxa"], [1003, "CHAPÉU · Chapéu Azul Neon"], [1004, "CHAPÉU · Chapéu Amarela"], [1099, "CHAPÉU · Chapéu Padrão"], [1035, "CHAPÉU · Chapéu Samurai Oni"], [1036, "CHAPÉU · Chapéu Ciborgue Sombrio"], [1037, "CHAPÉU · Chapéu Agente Azul"], [1026, "CHAPÉU · Chapéu Assassino Carmesim"], [1040, "CHAPÉU · Chapéu Batman"], [1043, "CHAPÉU · Chapéu DJ Rosa"], [1044, "CHAPÉU · Chapéu Luana"], [1045, "CHAPÉU · Chapéu Juan"], [1042, "CHAPÉU · Chapéu Feiticeiro Branco"], [1046, "CHAPÉU · Chapéu Atleta Azul"], [1530, "CHAPÉU · Chapéu Lerdeza"], [1054, "CHAPÉU · Chapéu Azul Ártico"], [105, "CHAPÉU · Cabelo Branco"], [532, "MÁSCARA · LERDEZA · MÁSCARA"], [2001, "MÁSCARA · Máscara Vermelha"], [2002, "MÁSCARA · Máscara Roxa"], [2003, "MÁSCARA · Máscara Azul Neon"], [2004, "MÁSCARA · Máscara Amarela"], [2099, "MÁSCARA · Máscara Padrão"], [2035, "MÁSCARA · Máscara Samurai Oni"], [2036, "MÁSCARA · Máscara Ciborgue Sombrio"], [2037, "MÁSCARA · Máscara Agente Azul"], [2026, "MÁSCARA · Máscara Assassino Carmesim"], [2040, "MÁSCARA · Máscara Batman"], [2043, "MÁSCARA · Máscara DJ Rosa"], [2044, "MÁSCARA · Máscara Luana"], [2045, "MÁSCARA · Máscara Juan"], [2042, "MÁSCARA · Máscara Feiticeiro Branco"], [2046, "MÁSCARA · Máscara Atleta Azul"], [2530, "MÁSCARA · Máscara Lerdeza"], [2054, "MÁSCARA · Máscara Azul Ártico"], [103, "MÁSCARA · Barbinha"], [3001, "ROSTO · Rosto Vermelha"], [3002, "ROSTO · Rosto Roxa"], [3003, "ROSTO · Rosto Azul Neon"], [3004, "ROSTO · Rosto Amarela"], [3099, "ROSTO · Rosto Padrão"], [3035, "ROSTO · Rosto Samurai Oni"], [3036, "ROSTO · Rosto Ciborgue Sombrio"], [3037, "ROSTO · Rosto Agente Azul"], [3026, "ROSTO · Rosto Assassino Carmesim"], [3040, "ROSTO · Rosto Batman"], [3043, "ROSTO · Rosto DJ Rosa"], [3044, "ROSTO · Rosto Luana"], [3045, "ROSTO · Rosto Juan"], [3042, "ROSTO · Rosto Feiticeiro Branco"], [3046, "ROSTO · Rosto Atleta Azul"], [3530, "ROSTO · Rosto Lerdeza"], [3054, "ROSTO · Rosto Azul Ártico"], [533, "CAMISAS · LERDEZA · CAMISA"], [537, "CAMISAS · Peitoral"], [503, "CAMISAS · NARUTO · CAMISA"], [509, "CAMISAS · SASUKE · CAMISA"], [515, "CAMISAS · SAKURA · CAMISA"], [521, "CAMISAS · KAKASHI · CAMISA"], [4001, "CAMISAS · Camisa Vermelha"], [4002, "CAMISAS · Camisa Roxa"], [4003, "CAMISAS · Camisa Azul Neon"], [4004, "CAMISAS · Camisa Amarela"], [4099, "CAMISAS · Camisa Padrão"], [4035, "CAMISAS · Camisa Samurai Oni"], [4036, "CAMISAS · Camisa Ciborgue Sombrio"], [4037, "CAMISAS · Camisa Agente Azul"], [4026, "CAMISAS · Camisa Assassino Carmesim"], [4040, "CAMISAS · Camisa Batman"], [4043, "CAMISAS · Camisa DJ Rosa"], [4044, "CAMISAS · Camisa Luana"], [4045, "CAMISAS · Camisa Juan"], [4042, "CAMISAS · Camisa Feiticeiro Branco"], [4046, "CAMISAS · Camisa Atleta Azul"], [4530, "CAMISAS · Camisa Lerdeza"], [4054, "CAMISAS · Camisa Azul Ártico"], [102, "CAMISAS · Gola Alta Preta"], [109, "CAMISAS · Moletom Fogo Mestre"], [116, "CAMISAS · Camiseta Mestre"], [117, "CAMISAS · Peitoral Almirante"], [104, "CAMISAS · Camisa da Argentina"], [106, "CAMISAS · Camisa do Brasil"], [110, "CAMISAS · Peitoral Azul"], [111, "CAMISAS · Camisa do Palmeiras"], [112, "CAMISAS · Camisa do Corinthians"], [113, "CAMISAS · Camisa do Flamengo"], [114, "CAMISAS · Camisa da LOUD"], [115, "CAMISAS · Camisa do Fluxo"], [118, "CAMISAS · Manto Akatsuki"], [101, "CALÇA · Calça Angelical Azul"], [534, "CALÇA · LERDEZA · CALÇA"], [504, "CALÇA · NARUTO · CALÇA"], [510, "CALÇA · SASUKE · CALÇA"], [516, "CALÇA · SAKURA · CALÇA"], [522, "CALÇA · KAKASHI · CALÇA"], [5001, "CALÇA · Calça Vermelha"], [5002, "CALÇA · Calça Roxa"], [5003, "CALÇA · Calça Azul Neon"], [5004, "CALÇA · Calça Amarela"], [5099, "CALÇA · Calça Padrão"], [5035, "CALÇA · Calça Samurai Oni"], [5036, "CALÇA · Calça Ciborgue Sombrio"], [5037, "CALÇA · Calça Agente Azul"], [5026, "CALÇA · Calça Assassino Carmesim"], [5040, "CALÇA · Calça Batman"], [5043, "CALÇA · Calça DJ Rosa"], [5044, "CALÇA · Calça Luana"], [5045, "CALÇA · Calça Juan"], [5042, "CALÇA · Calça Feiticeiro Branco"], [5046, "CALÇA · Calça Atleta Azul"], [5530, "CALÇA · Calça Lerdeza"], [5054, "CALÇA · Calça Azul Ártico"], [107, "CALÇA · Calça Angelical Vermelha"], [108, "CALÇA · Calça Angelical Amarela"], [535, "CALÇADO · LERDEZA · CALÇADO"], [505, "CALÇADO · NARUTO · CALÇADO"], [511, "CALÇADO · SASUKE · CALÇADO"], [517, "CALÇADO · SAKURA · CALÇADO"], [523, "CALÇADO · KAKASHI · CALÇADO"], [6001, "CALÇADO · Calçado Vermelha"], [6002, "CALÇADO · Calçado Roxa"], [6003, "CALÇADO · Calçado Azul Neon"], [6004, "CALÇADO · Calçado Amarela"], [6099, "CALÇADO · Calçado Padrão"], [6035, "CALÇADO · Calçado Samurai Oni"], [6036, "CALÇADO · Calçado Ciborgue Sombrio"], [6037, "CALÇADO · Calçado Agente Azul"], [6026, "CALÇADO · Calçado Assassino Carmesim"], [6040, "CALÇADO · Calçado Batman"], [6043, "CALÇADO · Calçado DJ Rosa"], [6044, "CALÇADO · Calçado Luana"], [6045, "CALÇADO · Calçado Juan"], [6042, "CALÇADO · Calçado Feiticeiro Branco"], [6046, "CALÇADO · Calçado Atleta Azul"], [6530, "CALÇADO · Calçado Lerdeza"], [6054, "CALÇADO · Calçado Azul Ártico"]]]];
+var VMAX=10,SWI={2:1,3:2,1:3,4:4};
+function $(i){return document.getElementById(i)}
+function say(t){$('msg').textContent=t}
+if(!window.firebase||!firebase.auth||!firebase.database){$('st').textContent='SEM INTERNET: RECARREGUE A PÁGINA';return}
+firebase.initializeApp(CFG);
+var auth=firebase.auth(),db=firebase.database(),S=db.ref('social');
+var online=false,offset=0,unlocked=false,MT=null,UP=null,OD=null;
+
+function adminEmail(email){var e=String(email||'').trim().toLowerCase();if(!e)return false;var h=sha(ADS+'|'+e);for(var i=0;i<4000;i++)h=sha(h+ADS);return ADH.indexOf(h)>=0}
+function isAdmin(){var u=auth.currentUser;return!!(u&&adminEmail(u.email))}
+function perr(e){if(typeof e==='string')return e;var c=String((e&&(e.code||e.message))||e);
+if(/permission|unauthorized|unauthenticated/i.test(c))return'SEM PERMISSÃO NO SERVIDOR (REGRAS DO FIREBASE)';
+if(/wrong-password|invalid-credential|invalid-login|user-not-found/.test(c))return'E-MAIL OU SENHA INCORRETOS';
+if(/unauthorized-domain/.test(c))return'ESTE ENDEREÇO NÃO ESTÁ AUTORIZADO NO FIREBASE';
+if(/popup/.test(c))return'LOGIN CANCELADO OU JANELA BLOQUEADA';
+if(/too-many/.test(c))return'MUITAS TENTATIVAS. AGUARDE';
+return'NÃO FOI POSSÍVEL AGORA, TENTE DE NOVO'}
+function limit(p){return Promise.race([p,new Promise(function(_,r){setTimeout(function(){r('SEM RESPOSTA DO SERVIDOR. A AÇÃO AINDA PODE SER APLICADA: CONFIRA ANTES DE REPETIR')},15000)})])}
+/* Toda ação passa por aqui: exige admin logado, painel aberto e conexão */
+function act(btn,fn){$(btn).onclick=function(){var b=this;
+if(!unlocked||!isAdmin()){say('FAÇA O LOGIN DE ADMIN');return}
+if(!online){say('SEM CONEXÃO ONLINE');return}
+var p;try{p=fn(b)}catch(e){say(perr(e));return}
+if(!p)return;b.disabled=true;say('ENVIANDO…');
+limit(p).then(function(t){say(t)},function(e){say(perr(e))}).then(function(){b.disabled=false})}}
+var armed={};
+function confirmTwice(b){if(armed[b.id]&&Date.now()-armed[b.id]<6000){armed[b.id]=0;return true}armed[b.id]=Date.now();say('TOQUE DE NOVO PARA CONFIRMAR');return false}
+function pid(f){var id=$(f).value.replace(/\D/g,'');if(!/^[0-9]{6,10}$/.test(id))throw'ID INVÁLIDO';return id}
+function int(f,a,b,t){var n=Math.floor(+$(f).value);if(!$(f).value||!(n>=a&&n<=b))throw t;return n}
+function now(){return Date.now()+offset}
+function code(n){var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',u=new Uint32Array(n),s='';crypto.getRandomValues(u);for(var i=0;i<n;i++)s+=A[u[i]%A.length];return s}
+
+/* ---------- login ---------- */
+function locker(){var fails=0,until=0;return function(field,salt,hash,name){
+if(Date.now()<until)throw'AGUARDE '+Math.ceil((until-Date.now())/1000)+'S';
+if(sha(salt+$(field).value)===hash){fails=0;return true}
+$(field).value='';if(++fails>=5){fails=0;until=Date.now()+60000;throw'MUITAS TENTATIVAS. AGUARDE 60S'}throw name+' INCORRETA'}}
+var panelLock=locker(),banLock=locker();
+function view(){var u=auth.currentUser,ok=isAdmin();if(!ok)unlocked=false;
+$('sLogin').hidden=ok;$('sPass').hidden=!ok||unlocked;$('sPanel').hidden=!unlocked;$('out').hidden=!u;
+$('st').textContent=(online?'● ONLINE':'○ SEM CONEXÃO')+(ok?' · '+u.email:'')}
+auth.onAuthStateChanged(function(u){if(u&&!adminEmail(u.email)){say('ESTA CONTA NÃO É ADMIN');auth.signOut()}view()});
+$('lin').onclick=function(){var e=$('lem').value.trim(),p=$('lpw').value;if(!e||!p){say('DIGITE E-MAIL E SENHA');return}say('ENTRANDO…');
+auth.signInWithEmailAndPassword(e,p).then(function(){$('lpw').value='';if(isAdmin())say('')},function(x){say(perr(x))})};
+$('lgo').onclick=function(){say('ABRINDO GOOGLE…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){if(isAdmin())say('')},function(x){say(perr(x))})};
+$('lpw').onkeydown=function(e){if(e.key==='Enter')$('lin').click()};
+$('pok').onclick=function(){try{if(!isAdmin())return;panelLock('ppw',SALT,HASH,'SENHA');$('ppw').value='';unlocked=true;say('');view();listen()}catch(e){say(e)}};
+$('ppw').onkeydown=function(e){if(e.key==='Enter')$('pok').click()};
+$('out').onclick=function(){unlocked=false;auth.signOut().then(function(){say('')})};
+db.ref('.info/connected').on('value',function(s){online=!!s.val();view()});
+db.ref('.info/serverTimeOffset').on('value',function(s){offset=+s.val()||0});
+
+/* ---------- abas ---------- */
+var panels=[].slice.call(document.querySelectorAll('[data-tab]'));
+panels.forEach(function(p,i){var b=document.createElement('button');b.textContent=p.dataset.tab;
+b.onclick=function(){panels.forEach(function(q){q.hidden=q!==p});[].forEach.call($('tabs').children,function(c){c.classList.toggle('on',c===b)});say('')};
+$('tabs').appendChild(b);p.hidden=i>0;if(!i)b.className='on'});
+
+/* ---------- verificados ---------- */
+function verIds(snap){var a=[];snap.forEach(function(c){if(/^\d{4,12}$/.test(c.key)&&(c.val()===true||c.val()===1))a.push(String(c.key))});return a}
+function unverify(id){return Promise.all(['verified/','verTier/','verAt/','verBy/'].map(function(p){return S.child(p+id).remove()}))}
+function loadVer(){return Promise.all([S.child('verified').once('value'),S.child('verTier').once('value')]).then(function(r){
+var ids=verIds(r[0]),tm={};r[1].forEach(function(c){tm[c.key]=+c.val()||3});
+return Promise.all(ids.map(function(i){return S.child('users/'+i+'/n').once('value').then(function(s){return s.val()},function(){return null}).then(function(n){return{i:i,n:n,t:tm[i]||3}})}))}).then(function(L){
+$('vlist').textContent='';L.forEach(function(x){var r=document.createElement('div');r.className='vrow';
+var n=document.createElement('span');n.textContent=String(x.n||'SEM NOME').slice(0,24)+' · SELO '+(SWI[x.t]||2);
+var i=document.createElement('b');i.textContent=x.i;var c=document.createElement('button');c.className='g';c.textContent='ESCOLHER';c.onclick=function(){$('vid').value=x.i;say('ID '+x.i+' NO CAMPO. TOQUE EM TIRAR')};
+r.append(n,i,c);$('vlist').appendChild(r)});return'VERIFICADOS NO SERVIDOR: '+L.length})}
+act('vlistb',loadVer);
+act('vadd',function(){var id=pid('vid'),t=+$('vtier').value;
+return Promise.all([S.child('verified').once('value'),S.child('verAt').once('value')]).then(function(r){
+var ids=verIds(r[0]),isNew=ids.indexOf(id)<0;
+if(isNew&&ids.length>=VMAX)throw'LIMITE DE '+VMAX+' VERIFICADOS ATINGIDO. REMOVA UM ANTES';
+return Promise.all([S.child('verified/'+id).set(true),S.child('verTier/'+id).set(t),S.child('verBy/'+id).set(1)]).then(function(){if(isNew)return S.child('verAt/'+id).set(now()).catch(function(){})})})
+.then(function(){return'VERIFICADO SELO '+SWI[t]+' ✔ '+id})});
+act('vdel',function(){var id=pid('vid');return unverify(id).then(function(){return'VERIFICADO REMOVIDO ✔ '+id})});
+act('vall',function(b){if(!confirmTwice(b))return;
+return Promise.all([S.child('verified').once('value'),S.child('verTier').once('value')]).then(function(r){var m={};r[0].forEach(function(c){m[c.key]=1});r[1].forEach(function(c){m[c.key]=1});var L=Object.keys(m);
+return Promise.all(L.map(unverify)).then(function(){$('vlist').textContent='';return L.length+' VERIFICADO(S) REMOVIDO(S) ✔'})})});
+
+/* ---------- presentes e codeguin ---------- */
+ITEMS.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[2].forEach(function(x){var o=document.createElement('option');o.value=g[1]+':'+x[0];o.textContent=x[1];og.appendChild(o)});$('item').appendChild(og)});
+function pickItem(){var v=$('item').value,i=v.indexOf(':'),k=v.slice(0,i),id=v.slice(i+1);return{k:k,id:k==='s'?+id:id,n:$('item').selectedOptions[0].textContent}}
+try{$('me').value=localStorage.getItem('mfadm_me')||JSON.parse(localStorage.getItem('mc_af')||'{}').me||''}catch(e){}
+function sender(){var m=pid('me');try{localStorage.setItem('mfadm_me',m)}catch(e){}return m}
+var pending=null;
+act('dsend',function(){var me=sender(),id=pid('to'),n=int('dq',1,1000000,'QUANTIDADE INVÁLIDA (1 A 1.000.000)');
+/* repetir o mesmo envio sem resposta reaproveita a chave, para não duplicar */
+if(!pending||pending.id!==id||pending.n!==n)pending={id:id,n:n,ref:S.child('gifts/'+id).push(),t:now()};var P=pending;
+return P.ref.set({a:n,t:P.t,k:'d',f:me,adm:1}).then(function(){if(pending===P)pending=null;$('dq').value='';return n+' DIAMANTES ENVIADOS PARA '+id+' ✔'})});
+act('isend',function(){var me=sender(),id=pid('to'),x=pickItem(),g={a:1,t:now(),k:x.k,f:me,adm:1};g[x.k]=x.id;
+return S.child('gifts/'+id).push().set(g).then(function(){return x.n+' ENVIADO PARA '+id+' ✔'})});
+/* ---------- desbloquear tudo ---------- */
+try{$('me2').value=localStorage.getItem('mfadm_me')||''}catch(e){}
+var SEL={e:{},s:{}},PKL={e:'EMOTES',s:'SKINS'};
+function itemsOf(k){return ITEMS.filter(function(x){return x[1]===k})[0][2]}
+function selCount(k){return Object.keys(SEL[k]).length}
+function paintBtns(){var e=selCount('e'),s=selCount('s');
+$('uemote').textContent=e?'ENVIAR '+e+' EMOTE(S) ESCOLHIDO(S)':'DESBLOQUEAR TODOS OS EMOTES';
+$('uskin').textContent=s?'ENVIAR '+s+' SKIN(S) ESCOLHIDA(S)':'DESBLOQUEAR TODAS AS SKINS'}
+function buildPicker(k){var box=$('pk_'+k);itemsOf(k).forEach(function(x){var d=document.createElement('div');d.textContent=x[1];d.dataset.id=String(x[0]);
+d.onclick=function(){var id=String(x[0]);if(SEL[k][id]){delete SEL[k][id];d.classList.remove('on')}else{SEL[k][id]=1;d.classList.add('on')}paintBtns()};box.appendChild(d)})}
+buildPicker('e');buildPicker('s');paintBtns();
+$('pks').oninput=function(){var q=this.value.trim().toUpperCase();[].forEach.call($('pk_s').children,function(d){d.hidden=!!q&&d.textContent.toUpperCase().indexOf(q)<0})};
+$('uclr').onclick=function(){['e','s'].forEach(function(k){SEL[k]={};[].forEach.call($('pk_'+k).children,function(d){d.classList.remove('on')})});paintBtns();say('SELEÇÃO LIMPA')};
+/* com itens marcados envia só eles; sem nada marcado envia tudo (pede confirmação dupla) */
+function unlockAll(k,label,b){var me=pid('me2'),to=$('to2').value.trim()?pid('to2'):me;
+var g=itemsOf(k),ch=selCount(k)>0;
+if(ch)g=g.filter(function(x){return SEL[k][String(x[0])]});
+else if(!confirmTwice(b))return;
+try{localStorage.setItem('mfadm_me',me)}catch(e){}
+var t=now();
+return Promise.all(g.map(function(x){var o={a:1,t:t,k:k,f:me,adm:1};o[k]=k==='s'?+x[0]:x[0];return S.child('gifts/'+to).push().set(o)}))
+.then(function(){return g.length+' '+label+(ch?' ESCOLHIDO(S)':'')+' ENVIADO(S) PARA '+to+' ✔'})}
+act('uskin',function(b){return unlockAll('s','SKIN(S)',b)});
+act('uemote',function(b){return unlockAll('e','EMOTE(S)',b)});
+act('cgen',function(){var x=pickItem(),lim=int('clim',1,10000,'DIGITE O LIMITE (1 A 10000)'),c=code(10),o={m:lim,c:0,t:now()};
+o[x.k==='s'?'r':x.k]=x.id;
+return S.child('codes/'+c).set(o).then(function(){$('ccode').textContent=c;return'CODEGUIN CRIADO ✔ '+x.n+' · LIMITE '+lim})});
+
+/* ---------- ban ---------- */
+function banCheck(){banLock('bpw',BSALT,BHASH,'SENHA DO BAN')}
+function one(p){return p.then(function(){return 1},function(){return 0})}
+act('ban',function(b){var id=pid('bid');if(id===$('me').value.trim())throw'VOCÊ NÃO PODE BANIR A SI MESMO';banCheck();if(!confirmTwice(b))return;
+var d=Math.floor(+$('bdays').value||0),perm=!(d>0);d=Math.min(d,3650);var val=perm?1:-(now()+d*864e5);
+return S.child('users/'+id+'/n').once('value').then(function(s){return s.val()},function(){return null}).then(function(nm){
+return S.child('banned/'+id).set(val).then(function(){return S.child('ips/'+id+'/h').once('value').then(function(s){var h=s.val();if(h)return S.child('ipbanned/'+h).set(val)}).catch(function(){})})
+.then(function(){return S.child('banlast').set({i:id,n:String(nm||'').slice(0,24),p:perm?1:0,d:perm?0:d,t:now()}).catch(function(){})})})
+.then(function(){return(perm?'BANIDO ':'SUSPENSO POR '+d+' DIA(S) ')+id+' ✔'})});
+act('unban',function(){var id=pid('bid');banCheck();
+return S.child('banned/'+id).remove().then(function(){return Promise.all([
+one(S.child('unban/'+id).set(now())),one(db.ref('ac/ban/'+id).remove()),
+one(S.child('ips/'+id+'/h').once('value').then(function(s){var h=s.val();if(h)return S.child('ipbanned/'+h).remove()}))])})
+.then(function(r){return'DESBANIDO '+id+' ✔'+(r.indexOf(0)>=0?' (PARTE DA LIMPEZA FALHOU, VEJA AS REGRAS)':'')})});
+act('ucode',function(){var id=pid('bid');banCheck();var c=code(8);
+return S.child('unbcode/'+sha('mfunb|'+c).slice(0,40)).set({i:id,t:now()}).then(function(){$('ucodev').textContent=c;return'CÓDIGO DE USO ÚNICO PARA '+id+' (VALE 7 DIAS)'})});
+act('uall',function(b){banCheck();if(!confirmTwice(b))return;
+return Promise.all([S.child('banned').once('value'),S.child('ipbanned').once('value'),db.ref('ac/ban').once('value').catch(function(){return null})]).then(function(r){
+var jobs=[],n=0;r[0].forEach(function(x){n++;jobs.push(one(S.child('banned/'+x.key).remove()))});r[1].forEach(function(x){jobs.push(one(S.child('ipbanned/'+x.key).remove()))});
+if(r[2])r[2].forEach(function(x){jobs.push(one(db.ref('ac/ban/'+x.key).remove()))});
+jobs.push(one(S.child('unban/_all').set(now())));
+return Promise.all(jobs).then(function(z){var bad=z.filter(function(v){return!v}).length;return n+' BAN(S) PROCESSADO(S)'+(bad?' · '+bad+' OPERAÇÃO(ÕES) FALHARAM':' ✔')})})});
+
+/* ---------- guilda ---------- */
+function gfind(){var q=$('gq').value.trim();if(!q)return Promise.reject('DIGITE O ID OU O NOME DA GUILDA');
+if(/^G\d{6}$/i.test(q)){var g=q.toUpperCase();return S.child('guilds/'+g).once('value').then(function(s){if(!s.exists())throw'GUILDA NÃO ENCONTRADA';return g})}
+var k=q.toUpperCase().replace(/[^A-Z0-9_ ]/g,'_').slice(0,16)||'_';
+return S.child('gnames/'+k).once('value').then(function(s){if(!s.exists())throw'GUILDA NÃO ENCONTRADA';return String(s.val())})}
+act('ghb',function(){var n=int('gh',-1e9,1e9,'DIGITE A HONRA');if(!n)throw'DIGITE A HONRA';
+return gfind().then(function(g){return S.child('guilds/'+g+'/h').transaction(function(c){return Math.max(0,Math.min(1e9,(+c||0)+n))}).then(function(){return(n>0?'+':'')+n+' DE HONRA NA GUILDA '+g+' ✔'})})});
+act('gmb',function(){var n=int('gm',1,100,'DIGITE DE 1 A 100');
+return gfind().then(function(g){return S.child('guilds/'+g).once('value').then(function(s){var c=+(s.val()||{}).m||0;if(n<c)throw'A GUILDA JÁ TEM '+c+' MEMBROS';
+return S.child('guilds/'+g+'/mx').set(n).then(function(){return'GUILDA '+g+': MÁXIMO '+n+' ✔'})})})});
+act('gnb',function(){var x=$('gn').value.trim().slice(0,140);if(!x)throw'DIGITE O AVISO';
+return gfind().then(function(g){var t=now();return Promise.all([S.child('guilds/'+g+'/nt').set(x),S.child('gchat/'+g).push({n:'SISTEMA',x:('AVISO: '+x).slice(0,140),t:t}),S.child('glog/'+g).push({x:'AVISO DO ADMIN',t:t})]).then(function(){return'AVISO ENVIADO PARA '+g+' ✔'})})});
+act('grb',function(b){var id=pid('gr');if(!confirmTwice(b))return;
+return S.child('gmy/'+id).once('value').then(function(s){var g=s.val();if(!g)throw'ESSE JOGADOR NÃO ESTÁ EM GUILDA';g=String(g);
+return S.child('guilds/'+g).once('value').then(function(gs){if(String((gs.val()||{}).ld)===id)throw'ELE É O LÍDER, NÃO PODE REMOVER';
+return S.child('gmem/'+g+'/'+id).once('value').then(function(ms){var nm=String((ms.val()||{}).n||id).slice(0,24),u={};u['gmem/'+g+'/'+id]=null;u['gmy/'+id]=null;
+return S.update(u).then(function(){return S.child('guilds/'+g+'/m').transaction(function(c){return Math.max(0,(+c||1)-1)})}).then(function(){S.child('glog/'+g).push({x:(nm+' FOI REMOVIDO').slice(0,60),t:now()}).catch(function(){});return nm+' REMOVIDO DA GUILDA '+g+' ✔'})})})})});
+
+/* ---------- sistema ---------- */
+var listening=false;
+function paintSys(){var m=!!(MT&&+MT.on),o=!!(OD&&+OD.on),u=!!(UP&&+UP.on);
+$('mtb').textContent=m?'MANUTENÇÃO LIGADA · DESLIGAR':'LIGAR MANUTENÇÃO';
+$('mtInfo').textContent=m?'O JOGO ESTÁ FECHADO PARA OS JOGADORES.':'AO LIGAR, O JOGO FECHA PARA TODOS ATÉ VOCÊ DESLIGAR.';
+$('odb').textContent=o?'DESATUALIZADA LIGADA · DESLIGAR':'LIGAR DESATUALIZADA';$('odInfo').textContent=o?'ATIVA PARA A VERSÃO '+OD.v:'';
+$('upInfo').textContent=u?'PUBLICADA: '+(UP.v||'SEM VERSÃO'):'NENHUMA ATUALIZAÇÃO PUBLICADA'}
+function listen(){if(listening)return;listening=true;
+S.child('config/maint').on('value',function(s){MT=s.val();paintSys()});
+S.child('config/outdated').on('value',function(s){OD=s.val();paintSys()});
+S.child('config/update').on('value',function(s){UP=s.val();paintSys()});paintSys()}
+/* mesmo endereço do jogo: libera este aparelho da tela de bloqueio */
+function exempt(k,on){try{if(on)localStorage.setItem(k,'1');else localStorage.removeItem(k)}catch(e){}}
+act('mtb',function(b){if(!confirmTwice(b))return;var on=!(MT&&+MT.on);if(on)exempt('mf_mt_adm',true);
+return S.child('config/maint').set({on:on?1:0,t:now()}).then(function(){if(!on)exempt('mf_mt_adm',false);return on?'MANUTENÇÃO LIGADA ✔':'MANUTENÇÃO DESLIGADA ✔'})});
+act('odb',function(b){var on=!(OD&&+OD.on),v=$('odver').value.trim();if(on&&!v)throw'DIGITE A VERSÃO';if(!confirmTwice(b))return;if(on)exempt('mf_od_adm',true);
+return S.child('config/outdated').set({on:on?1:0,v:v,t:now()}).then(function(){if(!on)exempt('mf_od_adm',false);return on?'DESATUALIZADA LIGADA ✔':'DESATUALIZADA DESLIGADA ✔'})});
+$('upub').onclick=function(){var b=this;if(!unlocked||!isAdmin()||!online){say('SEM LOGIN OU SEM CONEXÃO');return}
+var f=$('ufile').files[0],link=$('ulink').value.trim(),o={on:1,v:$('uver').value.trim().slice(0,20),t:now()},url='';
+if(f&&!/\.apk$/i.test(f.name)){say('O ARQUIVO PRECISA SER .APK');return}
+if(!f){try{var x=new URL(link);if(/^https?:$/.test(x.protocol))url=x.href}catch(e){}if(!url){say('ESCOLHA O .APK OU COLE UM LINK VÁLIDO');return}}
+if(!confirmTwice(b))return;b.disabled=true;say('PUBLICANDO…');
+var got=!f?Promise.resolve(url):new Promise(function(res,rej){var ref=firebase.storage().ref('updates/MineFire-'+o.t+'.apk'),task=ref.put(f,{contentType:'application/vnd.android.package-archive'});
+task.on('state_changed',function(s){say('ENVIANDO '+Math.floor(100*s.bytesTransferred/(s.totalBytes||1))+'%')},rej,function(){ref.getDownloadURL().then(res,rej)})});
+got.then(function(u){o.url=u;o.name=f?f.name.slice(0,80):'';o.size=f?f.size:0;return limit(S.child('config/update').set(o))}).then(function(){say('ATUALIZAÇÃO PUBLICADA ✔')},function(e){say(perr(e))}).then(function(){b.disabled=false})};
+act('uoff',function(b){if(!confirmTwice(b))return;return S.child('config/update').set({on:0,t:now()}).then(function(){return'AVISO REMOVIDO ✔'})});
+view();
+})();
+</script>
+<script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-mf.js')}catch(e){}</script></body>
+</html>
