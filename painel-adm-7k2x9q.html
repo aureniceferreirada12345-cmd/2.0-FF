@@ -75,6 +75,7 @@ button:focus-visible{outline:2px solid #ffc107}
 <h2>DIAMANTES</h2>
 <input id="dq" type="number" inputmode="numeric" placeholder="QUANTIDADE (1 A 1.000.000)">
 <button id="dsend">ENVIAR DIAMANTES</button>
+<button class="g" id="dtake">TIRAR DIAMANTES DO JOGADOR</button>
 <h2>SKIN, EMOTE OU SKIN DE ARMA</h2>
 <select id="item"></select>
 <button id="isend">ENVIAR ITEM</button>
@@ -250,6 +251,8 @@ act('dsend',function(){var me=sender(),id=pid('to'),n=int('dq',1,1000000,'QUANTI
 /* repetir o mesmo envio sem resposta reaproveita a chave, para não duplicar */
 if(!pending||pending.id!==id||pending.n!==n)pending={id:id,n:n,ref:S.child('gifts/'+id).push(),t:now()};var P=pending;
 return P.ref.set({a:n,t:P.t,k:'d',f:me,adm:1}).then(function(){if(pending===P)pending=null;$('dq').value='';return n+' DIAMANTES ENVIADOS PARA '+id+' ✔'})});
+act('dtake',function(b){var me=sender(),id=pid('to'),n=int('dq',1,1000000,'QUANTIDADE INVÁLIDA (1 A 1.000.000)');if(!confirmTwice(b))return;
+return S.child('gifts/'+id).push().set({a:n,t:now(),k:'x',f:me,adm:1}).then(function(){$('dq').value='';return n+' DIAMANTES SERÃO REMOVIDOS DE '+id+' (QUANDO ELE ABRIR O JOGO) ✔'})});
 act('isend',function(){var me=sender(),id=pid('to'),x=pickItem(),g={a:1,t:now(),k:x.k,f:me,adm:1};g[x.k]=x.id;
 return S.child('gifts/'+id).push().set(g).then(function(){return x.n+' ENVIADO PARA '+id+' ✔'})});
 /* ---------- desbloquear tudo ---------- */
