@@ -1440,7 +1440,7 @@ if(sea)gr=SEA_FLOOR;
 if(JV>0||JH>gr+.01){JV-=JUMP_G*dt;JH+=JV*dt;if(JV<=0&&JH<=gr){JH=gr;JV=0;onG=true;window.__landF=1;if(JBUF&&performance.now()-JBUF<160)jumpGo()}else onG=false}
 else if(JH<gr-.01){JH=Math.min(gr,JH+4*dt);JV=0;onG=true}
 else{JH=gr;JV=0;onG=true}}
-const BAR={on:false,t:0,DUR:25,H:2.6,list:[],mats:[],tex:[]};
+const BAR={on:false,t:0,DUR:10,H:2.6,list:[],mats:[],tex:[]};
 const ZB=[{pts:[[-3.9,-15],[3.9,-15],[4.3,-19.6],[-4.3,-19.6]],keep:false,side:-1,c:'r'},
 {pts:[[-3.9,12.9],[3.9,12.9],[4.3,17.5],[-4.3,17.5]],keep:true,side:1,c:'r'}];
 const ZBCS=[{pts:[[-6,-14.6],[6,-14.6],[6,-10.6],[-6,-10.6]],keep:false,side:-1,c:'r'},
@@ -5393,7 +5393,7 @@ else if(window.NETM&&window.NETM.mode==='duo'&&!window.NETM.lead&&!window.NETM.r
 if(DUOM){AL=mkOpp(ALN,0xffffff,'#fff');AL.st=ST.al;AL.bar.visible=false;AL.y0=0;AL.g.position.set(SIDE*.5,0,15);AL.x=SIDE*.5;AL.z=15;scene.add(AL.g);if(Q){qAlly(Q,AL,NG)}else if(window.NETM&&window.NETM.mode==='duo'){AL.remote=1;AL.ally=1;AL.pid=window.NETM.ally.id;AL.net=window.NETM.rally;AL.first=true}}
 try{[...EN,AL].forEach(f=>{if(f&&f.remote&&f.bot==null)netWeapon(f,'fist')})}catch(e){}
 if(window.NLROOM)try{roomTeams()}catch(e){}
-barStart(true,SIDE);BAR.t=25;
+barStart(true,SIDE);BAR.t=10;
 try{const z=BAR.list.find(b=>b.keep);if(z){let x=player.position.x,q=player.position.z,ok=true;for(const e of z.ed)if((x-e.ax)*e.nx+(q-e.az)*e.nz<PR+.1){ok=false;break}if(!ok){player.position.x=z.cx+Math.max(-2.5,Math.min(2.5,x-z.cx));player.position.z=z.cz}}}catch(e){}
 try{window.__wpn.net()}catch(e){}
 AR.on=true;window.GA&&GA.ev('start');hpBox.style.display='flex';paintRd();
@@ -5425,7 +5425,7 @@ if(d.id){E.pid=d.id;E.net=M.rh[d.id];M.byId[d.id]=E}else{E.bot=d.bot;E.net=M.rbo
 const sx=((d.s&1)?1:-1)*1.2,sz=tm?-14:14;E.g.position.set(sx,0,sz);E.x=sx;E.z=sz;scene.add(E.g);EN.push(E);setTeam(E,tm)});
 window.__watchPin=pinK?(EN.find(f=>kf(f)===pinK)||null):null;
 if(curK){const i=EN.findIndex(f=>kf(f)===curK);if(i>=0)specI=i}
-AR.on=true;AR.end=false;AR.lose=false;WCH.key='';paintRd();try{barStart(true,0);BAR.t=25}catch(e){}}
+AR.on=true;AR.end=false;AR.lose=false;WCH.key='';paintRd();try{barStart(true,0);BAR.t=10}catch(e){}}
 function watchTick(){const M=window.NETM;if(!window.__WATCH||!M||M.mode!=='watch'||!AR.on)return;
 let obs=0,tmax=0;
 for(const id in M.rh){const r=M.rh[id];if(typeof r.rd==='number'&&r.rd>obs)obs=r.rd;if(r.t>tmax)tmax=r.t}
@@ -7477,12 +7477,11 @@ return r0(a,b)};
 })();</script>
 <!-- ===== LOJA DE ARMAS · somente interface (sem compras, sem servidor online) ===== -->
 <style id="wsCss">
-#wsBtn{display:none;position:fixed;z-index:25;left:calc(env(safe-area-inset-left,0px) + 12px);bottom:calc(env(safe-area-inset-bottom,0px) + 110px);width:70px;height:70px;border-radius:14px;border:3px solid #ffc107;background:rgba(20,10,40,.92);padding:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;cursor:pointer;opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.6);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#wsBtn svg{width:32px;height:32px;display:block;pointer-events:none}
-#wsBtn span{font:800 11px/1 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;text-shadow:0 1px 2px #000;color:#ffc107}
+#wsBtn{display:none;position:fixed;z-index:3;left:calc(env(safe-area-inset-left,0px) + 69px);bottom:calc(env(safe-area-inset-bottom,0px) + 196px);width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(18,12,36,.62);padding:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;cursor:pointer;opacity:.92;box-shadow:0 3px 8px rgba(0,0,0,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#wsBtn svg{width:28px;height:28px;display:block;pointer-events:none}
+#wsBtn span{font:800 9px/1 system-ui,sans-serif;letter-spacing:.05em;pointer-events:none;text-shadow:0 1px 2px #000}
 #wsBtn:active{filter:brightness(1.3);transform:scale(.94)}
-body.ingame.inred #wsBtn{display:flex !important}
-body.ingame #wsBtn{display:flex !important}
+body.ingame.inred #wsBtn{display:flex}body.ingame #wsBtn{display:flex !important}
 body.hedit #wsBtn{display:none!important}
 #wsOv{display:none;position:fixed;inset:0;z-index:12;align-items:center;justify-content:center;background:rgba(6,3,16,.66);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none;box-sizing:border-box;padding:max(6px,env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 #wsOv.open{display:flex}
