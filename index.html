@@ -4968,7 +4968,7 @@ TR.on=on;if(!on){hLock=null;aY=null;setXh(false);hm.style.display='none';hmT=0}t
 window.__luX={TG:()=>TG(),los:(a,b)=>los(a,b),ar:()=>AR,tr:()=>TR,wrapA:a=>wrapA(a)};
 let last=performance.now();
 (function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000||0,.05);last=now;if(window.__photo||(!TR.on&&!AR.on))return;if(AR.on){EN.forEach(e=>fTick(e,dt,false));if(AL)fTick(AL,dt,true)}assist(dt);hmTick(dt);wallTick(dt);
-ANI().forEach(D=>{D.fl=Math.max(0,D.fl-dt);D.mats.forEach(m=>m.emissive.setHex(D.fl>0?0x771111:0));
+ANI().forEach(D=>{D.fl=Math.max(0,D.fl-dt);D.mats.forEach(m=>{if(m&&m.emissive)m.emissive.setHex(D.fl>0?0x771111:0)});
 if(D.dead){D.t+=dt;const k=Math.min(1,D.t*4);D.g.rotation.x=-k*Math.PI/2;D.g.position.y=.12*k;if(D.arena){if(D.t>.7&&!D.chest){D.chest=mkChest(D.g.position.x,D.g.position.z);D.chest.rotation.y=D.g.rotation.y;D.g.visible=false}if(D.chest)chestPop(D.chest,D.t-.7)}if(D.t>3&&!D.arena)reset1(D)}else D.bar.quaternion.copy(cam.quaternion)});
 if(AR.on&&!window.__WATCH){if(PHP<=0){window.__pdt=(window.__pdt||0)+dt;window.__pdk=Math.min(1,window.__pdt*4);if(window.__pdt>.7&&!window.__pch){window.__pch=true;window.__pchest=mkChest(player.position.x,player.position.z);window.__pchest.rotation.y=player.rotation.y}if(window.__pchest)chestPop(window.__pchest,window.__pdt-.7)}else if(window.__pdt){window.__pdt=0;window.__pdk=0;window.__pch=false}}
 for(let i=nums.length-1;i>=0;i--){const n=nums[i];n.t+=dt;n.sp.position.y+=dt*.9;n.sp.material.opacity=Math.min(1,(.9-n.t)/.35);if(n.t>.9){scene.remove(n.sp);nums.splice(i,1)}}
@@ -7687,6 +7687,7 @@ Array.prototype.forEach.call(grid.children,function(c){c.classList.toggle('sel',
 function open(){paintTabs();paintGrid();paintSel();ov.classList.add('open');var r=wref();if(r)try{r.once('value',function(sn){apply(sn.val())},function(){})}catch(e){}}
 function close(){ov.classList.remove('open')}
 btn.addEventListener('click',open);
+try{var wp0=document.getElementById('wp');if(wp0){var b2=document.createElement('button');b2.id='wsBtn2';b2.type='button';b2.innerHTML='\uD83D\uDED2<br>LOJA';b2.style.cssText='display:none;position:fixed;z-index:2147483000;right:calc(env(safe-area-inset-right,0px) + 14px);top:50%;transform:translateY(-50%);width:64px;height:64px;padding:0;border:2px solid rgba(255,255,255,.8);border-radius:12px;background:rgba(138,91,255,.92);color:#fff;font:800 13px/1.15 system-ui,sans-serif;text-align:center;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 8px rgba(0,0,0,.5)';b2.addEventListener('click',function(e){e.stopPropagation();open()});['pointerdown','pointerup','touchstart','touchend','mousedown','mouseup'].forEach(function(t){b2.addEventListener(t,function(e){e.stopPropagation()},{passive:true})});document.body.appendChild(b2);setInterval(function(){var on=getComputedStyle(wp0).display!=='none'&&!document.body.classList.contains('hedit');b2.style.display=on?'block':'none'},250)}}catch(e){console.warn('botao loja',e)}
 document.getElementById('wsX').addEventListener('click',close);
 ov.addEventListener('click',function(e){if(e.target===ov)close()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close()});
