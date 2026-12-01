@@ -1493,7 +1493,7 @@ player.position.x=x;player.position.z=z}
 (function(){const B=document.body;let was=null;setInterval(function(){try{let ins=false;
 if(B.classList.contains('ingame')&&!window.__WATCH&&BAR.on){const z=BAR.list.find(q=>q.keep);
 if(z&&z.ed){const x=player.position.x,q=player.position.z;ins=true;for(const e of z.ed)if((x-e.ax)*e.nx+(q-e.az)*e.nz<0){ins=false;break}}}
-if(ins!==was){was=ins;B.classList.toggle('inred',ins);if(!ins){try{if(window.WeaponShopUI)WeaponShopUI.close()}catch(e){}}}
+if(window.__ref&&B.classList.contains('ingame')&&!window.__WATCH&&BAR.on)ins=true;if(ins!==was){was=ins;B.classList.toggle('inred',ins);if(!ins){try{if(window.WeaponShopUI)WeaponShopUI.close()}catch(e){}}}
 if(ins&&window.__autoShop&&window.WeaponShopUI){window.__autoShop=0;try{if(document.pointerLockElement)document.exitPointerLock()}catch(e){}WeaponShopUI.open()}}catch(e){}},120)})();
 const joy=document.getElementById('joy'),knob=document.getElementById('knob');
 let jx=0,jy=0,jid=null;const R=45;
