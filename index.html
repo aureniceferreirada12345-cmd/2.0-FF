@@ -7782,7 +7782,9 @@ if(cd){if(!rb){armWin();setTimeout(function(){try{if(!ov.classList.contains('ope
 armed=true;DEAD=Date.now()+Math.ceil(BAR.t*1000)+300;wsoff(false);
 var sec=Math.max(0,Math.ceil(BAR.t)),t='\uD83D\uDED2 LOJA '+sec+'s';if(b3.textContent!==t)b3.textContent=t;
 b3.style.display=ov.classList.contains('open')?'none':'block'}
-else{b3.style.display='none';if(rb){DEAD=0;tick()}}
+else{var inM=isCS&&B.classList.contains('ingame')&&!window.__WATCH&&!B.classList.contains('hedit');
+if(inM){armed=false;if(tk){clearInterval(tk);tk=null}if(b3.textContent!=='\uD83D\uDED2 LOJA')b3.textContent='\uD83D\uDED2 LOJA';b3.style.display=ov.classList.contains('open')?'none':'block'}
+else{b3.style.display='none';if(rb){DEAD=0;tick()}}}
 rb=cd}catch(e){}},150)}catch(e){console.warn('botao loja ref',e)}
 window.WeaponShopUI={
 round:function(rd,first){rnd=rd||1;armWin();kAt=(window.MST&&MST.k)||0;if(first){owned={};ice=0;paid=0;if(window.__ice)__ice.set(0);balance=START;balEl.textContent=fmt(balance);var r=wref();if(r){try{r.onDisconnect().remove();r.set(base()).catch(function(e){console.warn('online m/w',e&&e.message)})}catch(e){}}paintSel()}else tx(function(c){c=c||base();c.r=rnd;return c})},
