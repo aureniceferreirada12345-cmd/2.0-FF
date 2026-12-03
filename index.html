@@ -2626,7 +2626,7 @@ window.__RK=RK;window.__myRk=()=>MY.i;
 const rbadge=(k,w)=>`<span class="rb2" style="display:flex;align-items:center;justify-content:center;flex:none;width:${w}px;height:${w}px"><img alt="" src="${k.img}" draggable="false" style="display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 ${Math.max(1,Math.round(w*.025))}px ${Math.round(w*.05)}px rgba(0,0,0,.5))"></span>`;const pgH=(t,x)=>`<div class="ph"><div class="pht">${t}</div><div class="pgold"><span style="display:flex;margin-right:14px">${I.gold}</span><span class="pgn tx"></span></div><button class="pgx" data-a="${x}"><svg viewBox="0 0 70 64" width="70" height="64" stroke="#fff" stroke-width="6" fill="none"><path d="M6 4L64 60M64 4L6 60"/></svg></button></div>`;
 const PAGESF=()=>{const CSM=window.NLMAP==='ref',S=CSM?MYC:MY,cur=RK[S.i],nx=RK[S.i+1]||cur;
 const rk=`<div class="pg on" id="nlRk" style="display:none"><div class="pgs">${pgH(CSM?'CS RANQUEADO':'GLADIADORES','rkx')}
-<div class="a tx" style="left:108px;top:150px;font-size:104px">${CSM?'TEMPORADA 2':'TEMPORADA 4'}</div>
+<div class="a tx" style="left:108px;top:150px;font-size:104px">${CSM?'TEMPORADA 1':'TEMPORADA 4'}</div>
 <div class="a" style="left:430px;top:330px">${rbadge(cur,400)}</div>
 <div class="a tx" style="left:430px;width:400px;top:768px;text-align:center;font-size:56px;color:${cur.c}">${cur.n}</div>
 <button class="a tx" data-a="all" style="left:108px;top:950px;font-size:40px;color:#ffc107;height:60px">VER TUDO &gt;&gt;</button><button class="a tx" data-a="plc" style="left:560px;top:950px;font-size:40px;color:#ffc107;height:60px">PLACAR &gt;&gt;</button>
@@ -2649,7 +2649,7 @@ const pl=`<div class="pg" id="nlPl"><div class="pgs">${pgH('PLACAR','plx')}
 <div class="a tx ph2" style="left:78px">POS</div><div class="a tx ph2" style="left:310px">JOGADOR</div><div class="a tx ph2" style="left:1268px">PATENTE</div><div class="a tx ph2" style="left:1888px">PONTOS</div>
 <div class="a" id="nlPlL" style="left:0;top:90px;width:2120px;height:700px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;scrollbar-width:none"></div></div></div></div>`;
 const al=`<div class="pg" id="nlAl"><div class="pgs">${pgH('TODAS AS PATENTES','allx')}
-<div class="a tx" style="left:108px;top:132px;font-size:60px">${window.NLMAP==='ref'?'TEMPORADA 2':'TEMPORADA 4'}</div>
+<div class="a tx" style="left:108px;top:132px;font-size:60px">${window.NLMAP==='ref'?'TEMPORADA 1':'TEMPORADA 4'}</div>
 <button class="a tx" data-a="plc" style="left:700px;top:142px;font-size:36px;color:#ffc107;text-decoration:underline;height:50px">PLACAR &gt;&gt;</button>
 ${RK.map((k,i)=>{const col=i<10?0:1,row=i%10;return`<div class="a rrow" style="left:${col?1242:110}px;top:${200+row*84}px;height:76px"><span class="a" style="left:10px;top:6px">${rbadge(k,64)}</span><span class="a tx" style="left:96px;top:18px;font-size:38px">${k.n}</span><span class="a tx" style="left:${(k.m||k.n==='MESTRE')?390:440}px;top:24px;font-size:26px;color:#b0aebb">${RK_AT[i]} PTS</span>${k.n==='MESTRE'?'<button class="a tx" data-a="msvp" style="left:575px;top:25px;font-size:22px;color:#ffc107;text-decoration:underline;height:36px">ROUPA · VER</button>':''}${k.m?'<button class="a tx" data-a="emvp" style="left:610px;top:18px;font-size:28px;color:#ffc107;text-decoration:underline;height:40px">EMOTE · VER</button>':`<span class="a" style="left:780px;top:14px;display:flex">${I.gold}</span><span class="a tx" style="left:845px;top:18px;font-size:38px">X${rkDia(i)}</span>`}</div>`}).join('')}
 <span class="a" style="left:1242px;top:128px;display:flex;transform:scale(.8);transform-origin:0 0">${I.gold}</span><span class="a tx" style="left:1300px;top:140px;font-size:40px;color:#ffc107">TOTAL X${RK_TOTAL}</span>
@@ -3011,7 +3011,7 @@ ${SC(180,150,440,740,'BR RANQUEADO','SOBREVIVÊNCIA · RANQUEADA',46)}
  <svg class="a" viewBox="0 0 44 74" width="100%" height="100%" style="left:0;top:0" shape-rendering="crispEdges"><path fill="#d9d6cb" d="M20 14h5v34h-5zM3 32h12v16H3z"/><path fill="#a8552e" d="M19 20h7v2h-7zM19 30h7v2h-7zM3 36h12v2H3zM28 33h14v2H28z"/><path fill="#59636b" d="M12 40h21v8H12zM29 33h2v15h-2zM39 33h2v15h-2zM4 30h10v2H4z"/><path fill="#e0ac2b" d="M28 37h14v1H28zM12 40h21v1H12z"/></svg>
  <div class="a" style="inset:0;background:linear-gradient(rgba(0,0,0,0) 45%,rgba(0,0,0,.9))"></div>
  <div class="a" style="left:0;top:0;width:100%;height:60px;background:rgba(10,10,18,.78);border-bottom:6px solid #ffc107"></div>
- <div class="a tx" style="left:24px;top:12px;font-size:30px;color:#ffc107">TEMPORADA 2</div><div class="a tx" style="right:24px;top:15px;font-size:26px;color:#b4b3c0">SOLO/DUO</div>
+ <div class="a tx" style="left:24px;top:12px;font-size:30px;color:#ffc107">TEMPORADA 1</div><div class="a tx" style="right:24px;top:15px;font-size:26px;color:#b4b3c0">SOLO/DUO</div>
  <span class="a" style="left:0;right:0;top:470px;display:flex;justify-content:center">${rbadge(cc,110)}</span>
  <div class="a tx" style="left:24px;top:600px;font-size:24px;color:#ffc107">${cc.n} · ${MPT(MYC)}</div>
  <div class="a tx" style="left:24px;top:640px;font-size:42px">CS RANQUEADO</div>
@@ -4593,7 +4593,7 @@ else if(m.k==='go'){if(window.__gst!=='lobby')return;MAP='arena';window.NETM_PEN
 window.NLSETMYAV=function(u){MYAVR=u;MYAV=ftoAv(u);const e=$('nlMeAv');if(e)e.innerHTML=head('#4a2a18','#c98a5a',0,MYAV);try{if(window.NLCF===2)pfPaint()}catch(e){}};
 window.NLHEAD=(h,s,w,av)=>head(h,s,w,av);
 window.NLTOPME=()=>{const S=window.__plMode==='c'?MYC:MY;return{id:AFS.me,n:PERFIL.nome,rk:S.i,rp:S.p,s:S.p}};
-window.__plTab=function(){const c=window.__plMode==='c',t=$('nlPlT'),g=$('nlPlG'),k=$('nlPlC');if(t)t.textContent=c?'CS RANQUEADO · TEMPORADA 2':'GLADIADORES · TEMPORADA 4';if(g)g.classList.toggle('sel',!c);if(k)k.classList.toggle('sel',c)};
+window.__plTab=function(){const c=window.__plMode==='c',t=$('nlPlT'),g=$('nlPlG'),k=$('nlPlC');if(t)t.textContent=c?'CS RANQUEADO · TEMPORADA 1':'GLADIADORES · TEMPORADA 4';if(g)g.classList.toggle('sel',!c);if(k)k.classList.toggle('sel',c)};
 const TOPAV={};
 window.NLTOP=function(list){const L=$('nlPlL');if(!L)return;const me=String(AFS.me);
 L.innerHTML=list.map((u,i)=>{(window.__pfN=window.__pfN||{})[u.id]=u.n;const k=RK[Math.max(0,Math.min(RK.length-1,u.rk|0))],isMe=String(u.id)===me,pos=i+1,bc=pos===1?'#ffc107':pos===2?'#c9ccd1':pos===3?'#cd7f32':isMe?'#ffc107':'rgba(60,59,74,.95)',ver=isMe?window.afMeVer:(window.afVer&&afVer(u.id)),av=TOPAV[u.id]||(isMe&&typeof MYAV!=='undefined'?MYAV:null);
