@@ -317,7 +317,7 @@ button:hover{filter:brightness(1.18)}
 
 <section data-tab="LUANA" data-title="LUANA" data-ic="shield">
 <h1 class="pt">LUANA</h1>
-<div class="box" id="lgate"><h2>Área restrita</h2><input id="lpw2" type="password" autocomplete="off" placeholder="Senha"><button id="lgo">Entrar</button></div>
+<div class="box" id="lgate"><h2>Área restrita</h2><input id="lpw2" type="password" autocomplete="off" placeholder="Senha"><button id="lugo">Entrar</button></div>
 <div id="lmenu" hidden style="display:flex;flex-direction:column;gap:10px"><div class="v" id="lst">…</div><div class="chips" id="lchips"></div><div class="box" id="lbody"></div><button class="g" id="llock">Trancar menu</button></div>
 </section>
 <section data-tab="Jogo" data-title="Ligar/desligar o jogo" data-ic="shield">
@@ -403,6 +403,31 @@ button:hover{filter:brightness(1.18)}
 </div>
 </section>
 
+<section data-tab="Emblemas" data-title="Emblemas dos passes" data-ic="shield">
+<h1 class="pt">Emblemas</h1>
+<div class="box" id="egate"><h2>Área restrita</h2><input id="epw" type="password" autocomplete="off" placeholder="Senha"><button id="ego">Entrar</button></div>
+<div id="emenu" hidden style="display:flex;flex-direction:column;gap:10px">
+<div class="v">Edite a quantidade de emblemas de cada passe. Vale para o ID abaixo (vazio = o campo "Seu ID" de outras abas).</div>
+<div class="box"><input id="eid" inputmode="numeric" placeholder="ID do jogador"><button class="g" id="eload">Carregar emblemas</button></div>
+<div id="elist" style="display:flex;flex-direction:column;gap:8px"></div>
+<button id="esave">Salvar quantidades</button>
+<div class="box"><h2>Novo passe</h2><input id="enew" maxlength="24" placeholder="Nome do passe (ex: Passe de Natal)"><button class="g" id="eadd">Adicionar passe</button></div>
+<button class="g" id="elock">Trancar</button>
+</div>
+</section>
+
+<section data-tab="Patentes" data-title="Patentes" data-ic="star" data-ctx="1">
+<h1 class="pt">Patentes</h1>
+<div class="v">Escolha a patente que o jogador vai ter. Vale para o <b>ID do jogador que vai receber</b> (lá em cima). Vazio = o seu próprio ID, que muda na hora. Para outro jogador, aplica assim que ele estiver online.</div>
+<div class="box">
+<label class="lb">Modo<select id="rkmode"><option value="0">Normal (ranqueada)</option><option value="1">Competitivo (CS)</option></select></label>
+<label class="lb">Patente<select id="rksel"></select></label>
+<label class="lb">Pontos exatos (opcional, vazio = começo da patente)<input id="rkpts" type="number" inputmode="numeric" placeholder="0 a 99999"></label>
+<button id="rkgo">Aplicar patente</button>
+<button class="g" id="rkcur">Ver patente do jogador</button>
+</div>
+</section>
+
 <section data-tab="Sistema" data-title="Gerenciar sistema" data-ic="gear">
 <h1 class="pt">Sistema</h1>
 <div class="box">
@@ -482,6 +507,7 @@ var ITEMS=(function(){var E=MFA.emom.map(function(x){return[x.id,x.n]}),W=MFA.ws
 MFA.cat.forEach(function(L,i){L.forEach(function(o){if(o&&!o.d)Sk.push([o.id,(i?CF_SL[i]+' · ':'TRAJE · ')+o.n])})});
 return[["EMOTES","e",E],["SKINS DE ARMA / PUNHO / GELO","w",W],["SKINS E PEÇAS","s",Sk]]})();
 var VMAX=10,SWI={2:1,3:2,1:3,4:4};
+function GW(){try{var w=document.getElementById('gameBg').contentWindow;return w&&w.eval?w:null}catch(e){return null}}
 function $(i){return document.getElementById(i)}
 var sayT;
 function say(t){t=String(t||'');var m=$('msg');
@@ -531,7 +557,7 @@ $('lin').onclick=function(){var e=$('lem').value.trim(),p=$('lpw').value;if(!e||
 auth.signInWithEmailAndPassword(e,p).then(function(){$('lpw').value='';if(isAdmin())say('')},function(x){say(perr(x))})};
 $('lgo').onclick=function(){say('ABRINDO GOOGLE…');auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(){if(isAdmin())say('')},function(x){say(perr(x))})};
 $('lpw').onkeydown=function(e){if(e.key==='Enter')$('lin').click()};
-$('pok').onclick=function(){try{if(!isAdmin())return;panelLock('ppw',SALT,HASH,'SENHA');$('ppw').value='';unlocked=true;say('');view();listen()}catch(e){say(e)}};
+$('pok').onclick=function(){try{if(!isAdmin())return;panelLock('ppw',SALT,HASH,'SENHA');$('ppw').value='';unlocked=true;say('');view();listen();rkInit()}catch(e){say(e)}};
 $('ppw').onkeydown=function(e){if(e.key==='Enter')$('pok').click()};
 $('out').onclick=$('out2').onclick=function(){unlocked=false;auth.signOut().then(function(){say('')})};
 db.ref('.info/connected').on('value',function(s){online=!!s.val();view()});
@@ -546,6 +572,7 @@ unlock:'<svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2
 check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
 ban:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>',
 shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>',
+star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
 gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'};
 var panels=[].slice.call(document.querySelectorAll('[data-tab]'));
 function openTab(p,b){panels.forEach(function(q){q.hidden=q!==p});[].forEach.call($('tabs').children,function(c){c.classList.toggle('on',c===b)});
@@ -858,6 +885,45 @@ var got=!f?Promise.resolve(url):new Promise(function(res,rej){var ref=firebase.s
 task.on('state_changed',function(s){say('ENVIANDO '+Math.floor(100*s.bytesTransferred/(s.totalBytes||1))+'%')},rej,function(){ref.getDownloadURL().then(res,rej)})});
 got.then(function(u){o.url=u;o.name=f?f.name.slice(0,80):'';o.size=f?f.size:0;return limit(S.child('config/update').set(o))}).then(function(){say('ATUALIZAÇÃO PUBLICADA ✔')},function(e){say(perr(e))}).then(function(){b.disabled=false})};
 act('uoff',function(b){if(!confirmTwice(b))return;return S.child('config/update').set({on:0,t:now()}).then(function(){return'AVISO REMOVIDO ✔'})});
+/* ---------- emblemas dos passes ---------- */
+var ESALT="9c41e7a05b3d82f6",EHASH="f511833b415eb3b3f3e0455ef82086aa62c848d4d4f6b8c5359c4643990fbf6d",emLock=locker(),EP0=[{k:'p1',n:'Passe 1'},{k:'p2',n:'Passe 2 · Musical'},{k:'p3',n:'Passe 3 · Atual'}],EP=EP0.slice(),EQ={};
+function embId(){var v=$('eid').value.replace(/\D/g,'')||$('me').value.replace(/\D/g,'');if(!/^[0-9]{6,10}$/.test(v))throw'DIGITE O ID DO JOGADOR (6 A 10 NÚMEROS)';return v}
+var EI_M='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#c9a3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6"/><path d="M8.5 3l3.5 6 3.5-6M12 11v6"/></svg>',EI_N='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#c9a3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+function embRender(){var L=$('elist');L.textContent='';EP.forEach(function(p){var r=document.createElement('div');r.className='vrow';
+var ic=document.createElement('span');ic.style.cssText='flex:none;display:flex';ic.innerHTML=p.k==='p2'?EI_N:EI_M;
+var n=document.createElement('span');n.textContent=p.n;
+var i=document.createElement('input');i.type='number';i.min=0;i.max=1000000;i.inputMode='numeric';i.placeholder='0';i.dataset.k=p.k;i.style.cssText='width:110px;flex:none';i.value=EQ[p.k]!=null?EQ[p.k]:'';
+r.append(ic,n,i);L.appendChild(r)})}
+function embPasses(){return S.child('config/embPasses').once('value').then(function(s){EP=EP0.slice();s.forEach(function(c){if(typeof c.val()==='string')EP.push({k:c.key,n:c.val()})});embRender()},function(){embRender()})}
+act('eload',function(){var id=embId();return Promise.all([S.child('users/'+id+'/ps').once('value'),S.child('users/'+id+'/emb').once('value')]).then(function(r){var a=String(r[0].val()||'').split(','),o=r[1].val()||{};EQ={};if(a.length>=9){EQ.p1=+a[1]||0;EQ.p2=+a[7]||0;EQ.p3=+a[3]||0}Object.keys(o).forEach(function(k){if(EQ[k]==null)EQ[k]=o[k]});embRender();return'EMBLEMAS CARREGADOS ✔ '+id})});
+act('esave',function(){var id=embId(),o={};
+[].forEach.call($('elist').querySelectorAll('input'),function(i){if(i.value==='')return;var n=Math.floor(+i.value);if(!(n>=0&&n<=1000000))throw'QUANTIDADE DE 0 A 1.000.000';o[i.dataset.k]=n});
+if(!Object.keys(o).length)throw'PREENCHA PELO MENOS UMA QUANTIDADE';
+var me=sender(),w=GW(),t=now();if(id===me&&w&&w.__admEmb){Object.keys(o).forEach(function(k){w.__admEmb(k,o[k])});Object.assign(EQ,o);return'SEUS EMBLEMAS FORAM AJUSTADOS ✔'}return Promise.all(Object.keys(o).map(function(k){return S.child('gifts/'+id).push().set({a:o[k],t:t,k:'em',b:k,f:me,adm:1})})).then(function(){return S.child('users/'+id+'/emb').update(o).catch(function(){})}).then(function(){Object.assign(EQ,o);return'EMBLEMAS ENVIADOS ✔ '+id+' (APLICAM QUANDO O JOGADOR ESTIVER ONLINE)'})});
+act('eadd',function(){var n=$('enew').value.trim().slice(0,24);if(!n)throw'DIGITE O NOME DO PASSE';var k='x'+Date.now().toString(36);
+return S.child('config/embPasses/'+k).set(n).then(function(){EP.push({k:k,n:n});$('enew').value='';embRender();return'PASSE ADICIONADO ✔ '+n})});
+
+/* ---------- patentes ---------- */
+var RKN=null,RKA=null;
+function rkInit(){var w=GW(),i=null;try{i=w&&w.__mfRankInfo&&w.__mfRankInfo()}catch(e){}
+RKN=i&&i.names&&i.names.length?i.names:['BRONZE I','BRONZE II','PRATA I','PRATA II','PRATA III','OURO I','OURO II','OURO III','OURO IV','PLATINA I','PLATINA II','PLATINA III','PLATINA IV','DIAMANTE I','DIAMANTE II','DIAMANTE III','DIAMANTE IV','MESTRE','DESAFIANTE'];
+RKA=i&&i.at&&i.at.length===RKN.length?i.at:[0,100,200,300,400,525,650,775,900,1050,1200,1350,1500,1680,1860,2040,2220,2400,5000];
+var s=$('rksel'),keep=s.value;s.textContent='';
+RKN.forEach(function(n,k){var o=document.createElement('option');o.value=k;o.textContent=n+' · '+RKA[k]+' pts';s.appendChild(o)});if(keep)s.value=keep;
+try{var mv=w&&w.document.querySelector('meta[name="mf-version"]');if(mv&&mv.content)$('odver').value=mv.content}catch(e){}}
+function rkName(pt){var k=0;for(var j=0;j<RKA.length;j++)if(pt>=RKA[j])k=j;return RKN[k]}
+act('rkgo',function(){if(!RKN)rkInit();var me=sender(),id=$('to').value.trim()?pid('to'):me,k=+$('rksel').value,cs=+$('rkmode').value?1:0,
+pt=$('rkpts').value===''?RKA[k]:Math.floor(+$('rkpts').value);
+if(!(pt>=0&&pt<=99999))throw'PONTOS DE 0 A 99999';
+if(id===me){var w=GW(),fr=w&&(w.__admRank||(cs?w.__mfSetRankCs:w.__mfSetRank));if(!fr)throw'JOGO NÃO ENCONTRADO (O INDEX.HTML DO JOGO PRECISA ESTAR JUNTO DO PAINEL NO APK)';var r=fr(pt,cs);if(!r)throw'NÃO FOI POSSÍVEL APLICAR';return'SUA PATENTE: '+r.n+(cs?' (COMPETITIVO)':'')+' ✔'}
+return S.child('gifts/'+id).push().set({a:pt,t:now(),k:'rk',m:cs,f:me,adm:1}).then(function(){return'PATENTE '+rkName(pt)+(cs?' (COMPETITIVO)':'')+' ENVIADA PARA '+id+' ✔ (APLICA QUANDO ELE ESTIVER ONLINE)'})});
+act('rkcur',function(){if(!RKN)rkInit();var me=sender(),id=$('to').value.trim()?pid('to'):me;
+return S.child('users/'+id).once('value').then(function(s){var v=s.val()||{};if(v.rk==null)return'SEM PATENTE PUBLICADA PARA '+id;return id+': '+(RKN[v.rk]||'?')+' · '+(+v.rp||0)+' PTS (ÚLTIMO LOGIN)'})});
+function embLockNow(){$('emenu').hidden=true;$('egate').hidden=false}
+$('ego').onclick=function(){try{if(!isAdmin())return;$('epw').value=$('epw').value.trim().toLowerCase();emLock('epw',ESALT,EHASH,'SENHA');$('epw').value='';$('egate').hidden=true;$('emenu').hidden=false;embPasses()}catch(e){say(e)}};
+$('epw').onkeydown=function(e){if(e.key==='Enter')$('ego').click()};
+$('elock').onclick=embLockNow;
+$('out').addEventListener('click',embLockNow);$('out2').addEventListener('click',embLockNow);
 view();
 })();
 </script>
@@ -940,7 +1006,7 @@ var l1=document.createElement('label');l1.className='lb';l1.textContent='Cor do 
 d.append(l1,l2,btn('Salvar configurações','',function(){save();msg('CONFIGURAÇÕES SALVAS')}),btn('Restaurar padrão','g',function(){S=Object.assign({},D);save();render()}))}
 else{var b=btn((S[k]?'● ':'○ ')+r[1],S[k]?'':'g',function(){S[k]=S[k]?0:1;save();render()});b.style.textAlign='left';d.appendChild(b)}
 bx.appendChild(d)})}
-$('lgo').onclick=function(){if(h($('lpw2').value.trim().toLowerCase())===HASH){$('lgate').hidden=true;$('lmenu').hidden=false;$('lpw2').value='';render()}else msg('SENHA ERRADA')};
+$('lugo').onclick=function(){if(h($('lpw2').value.trim().toLowerCase())===HASH){$('lgate').hidden=true;$('lmenu').hidden=false;$('lpw2').value='';render()}else msg('SENHA ERRADA')};
 $('lpw2').onkeydown=function(e){if(e.key==='Enter')$('lgo').click()};
 $('llock').onclick=function(){$('lmenu').hidden=true;$('lgate').hidden=false};
 // ----- ganchos no jogo (tiro e dano) -----
