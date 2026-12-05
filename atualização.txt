@@ -1,0 +1,317 @@
+Você será o desenvolvedor principal do meu jogo Mine Fire. Sua missão é desenvolver uma grande atualização, adicionando um novo modo de jogo inspirado no gênero Battle Royale, com referências às mecânicas gerais de jogos como Free Fire, mas com identidade visual, mapas, interface, nomes, modelos, animações e sistemas originais.
+
+IMPORTANTE: Não quero apenas um planejamento ou sugestões. Quero que você analise os arquivos do projeto, entenda a estrutura atual e implemente as funcionalidades diretamente no código, preservando tudo que já funciona.
+
+1. NOVO MODO: BR RANQUEADO
+
+Adicionar um modo chamado BR RANQUEADO.
+
+Características:
+
+- Até 20 jogadores por partida.
+- Sistema de matchmaking.
+- Entrada dos jogadores em uma aeronave original.
+- Avião sobrevoando o mapa.
+- Jogadores podendo escolher o momento de saltar.
+- Animação 3D de queda.
+- Animação de abertura de paraquedas.
+- Sistema de pouso com transição suave.
+- Possibilidade de movimentação após chegar ao chão.
+- Sistema de coleta de armas e equipamentos.
+- Inventário.
+- Sistema de munição e recarga.
+- Sistema de combate.
+- Zona segura que diminui progressivamente.
+- Área fora da zona segura com sistema de dano.
+- Último jogador ou equipe sobrevivente vence.
+
+O modo precisa ter identidade própria, sem copiar mapas, personagens, interfaces, sons, códigos ou elementos protegidos de outros jogos.
+
+2. MAPA BATTLE ROYALE
+
+Criar um mapa 3D original, grande e otimizado.
+
+O mapa deverá possuir:
+
+- Cidade com casas e prédios.
+- Área rural.
+- Florestas.
+- Montanhas.
+- Estradas.
+- Pontes.
+- Galpões.
+- Postos de abastecimento fictícios.
+- Áreas abertas.
+- Locais estratégicos para encontrar equipamentos.
+- Diferentes pontos de pouso.
+
+O mapa deve ter colisões corretas, limites bem definidos, texturas consistentes e objetos sem atravessamento.
+
+Criar pontos de interesse com distribuição equilibrada de equipamentos.
+
+3. SISTEMA DE PERSONAGENS E ANIMAÇÕES 3D
+
+Criar animações completas e compatíveis com os modelos 3D.
+
+Animações necessárias:
+
+1. Personagem parado.
+2. Caminhando.
+3. Correndo.
+4. Pulando.
+5. Agachando.
+6. Saltando do avião.
+7. Caindo durante o voo.
+8. Abrindo o paraquedas.
+9. Descendo com o paraquedas.
+10. Aterrissando no chão.
+11. Pegando armas.
+12. Equipando armas.
+13. Atirando.
+14. Recarregando.
+15. Trocando de arma.
+16. Recebendo dano.
+17. Animação de vitória.
+
+As animações precisam respeitar o esqueleto dos personagens e não podem apresentar braços, pernas ou armas atravessando o corpo.
+
+Implementar transições suaves entre estados, sincronização entre servidor e jogadores e controle correto das animações em multiplayer.
+
+4. LOJA — FUTEBOL MINE
+
+Criar uma loja completa com categorias, imagens, pré-visualização 3D e sistema de compra.
+
+A loja deverá possuir:
+
+CATEGORIA: JOGADORES DE FUTEBOL
+
+Adicionar cinco personagens principais:
+
+- Cristiano Ronaldo (CR7): uniforme inspirado na seleção de Portugal.
+- Neymar Jr.: uniforme inspirado na seleção brasileira.
+- Kylian Mbappé: uniforme inspirado na seleção francesa.
+- Lionel Messi: uniforme inspirado na seleção argentina.
+- Lamine Yamal: uniforme inspirado na seleção espanhola.
+
+Cada personagem deverá possuir:
+
+- Modelo 3D.
+- Uniforme completo.
+- Texturas próprias.
+- Ícone na loja.
+- Animação de apresentação.
+- Animação de seleção.
+- Pré-visualização giratória.
+- Identificação e descrição.
+
+Usar modelos, nomes, imagens e uniformes somente quando houver autorização ou licença adequada. Caso contrário, criar personagens originais inspirados no futebol, com identidade própria.
+
+5. CINCO ARMAS PERSONALIZADAS
+
+Adicionar cinco armas novas e originais ao Futebol Mine.
+
+Cada arma deverá possuir:
+
+- Nome exclusivo.
+- Modelo 3D.
+- Textura personalizada.
+- Ícone.
+- Animação de equipar.
+- Animação de disparo.
+- Animação de recarga.
+- Sons originais.
+- Efeitos visuais.
+- Atributos próprios.
+- Balanceamento.
+
+SKINS EVOLUTIVAS
+
+Cada uma das cinco armas deverá ter uma linha de skins evolutivas.
+
+Criar níveis de evolução com:
+
+- Mudança visual.
+- Efeitos especiais.
+- Animações exclusivas.
+- Efeitos de eliminação não gráficos.
+- Aparência progressivamente mais elaborada.
+
+A evolução deve ser visual e cosmética, sem conceder vantagens injustas.
+
+6. ROUPAS E COSMÉTICOS
+
+Adicionar novas categorias na loja:
+
+CAMISETAS
+
+- Três camisetas originais inspiradas em estilos populares de jogos Battle Royale.
+- Designs exclusivos.
+- Texturas de alta qualidade.
+- Ícones individuais.
+
+CALÇAS
+
+- Três calças originais inspiradas em estilos populares de jogos Battle Royale.
+- Modelagem 3D.
+- Texturas exclusivas.
+- Compatibilidade com todos os personagens.
+
+Não reutilizar designs protegidos de outros jogos.
+
+7. ORGANIZAÇÃO DA LOJA
+
+Criar as seguintes categorias:
+
+1. Personagens.
+2. Camisetas.
+3. Calças.
+4. Armas.
+5. Skins evolutivas.
+6. Emotes.
+7. Paraquedas.
+8. Acessórios.
+9. Pacotes especiais.
+
+A loja deverá ter:
+
+- Interface moderna.
+- Design profissional.
+- Pré-visualização 3D.
+- Botões de compra e seleção.
+- Sistema de moedas.
+- Confirmação de compra.
+- Salvamento dos itens adquiridos.
+- Inventário do jogador.
+- Separação entre itens adquiridos e não adquiridos.
+
+Todas as compras devem ser validadas pelo servidor.
+
+8. SISTEMA RANQUEADO
+
+Criar um sistema de patentes original.
+
+Exemplo de progressão:
+
+- Bronze.
+- Prata.
+- Ouro.
+- Platina.
+- Diamante.
+- Mestre.
+- Lenda.
+
+Implementar:
+
+- Pontuação por partida.
+- Pontuação por colocação.
+- Pontuação por desempenho.
+- Histórico de partidas.
+- Temporadas.
+- Recompensas por patente.
+- Classificação dos jogadores.
+- Proteção contra manipulação de pontuação.
+
+9. MULTIPLAYER E SINCRONIZAÇÃO
+
+Essa parte é extremamente importante.
+
+O modo precisa suportar 20 jogadores simultaneamente.
+
+Implementar:
+
+- Sincronização de posições.
+- Sincronização de animações.
+- Sincronização das armas.
+- Sincronização dos equipamentos coletados.
+- Sincronização da zona segura.
+- Sistema de reconexão.
+- Controle de latência.
+- Validação das ações pelo servidor.
+- Prevenção de duplicação de itens.
+- Gerenciamento de entrada e saída dos jogadores.
+
+Evitar que jogadores vejam posições diferentes ou animações quebradas.
+
+10. CORREÇÃO DE BUGS E OTIMIZAÇÃO
+
+Antes e depois da implementação:
+
+- Analisar todos os arquivos.
+- Identificar scripts com erros.
+- Corrigir referências inexistentes.
+- Corrigir problemas de colisão.
+- Corrigir problemas de câmera.
+- Corrigir animações travadas.
+- Corrigir problemas de interface.
+- Corrigir erros de inventário.
+- Corrigir falhas de sincronização.
+- Corrigir problemas de carregamento.
+- Evitar duplicação de eventos.
+- Eliminar vazamentos de memória.
+- Otimizar modelos e texturas.
+- Melhorar o desempenho em dispositivos Android.
+- Evitar travamentos durante partidas.
+
+Não remover funcionalidades antigas sem necessidade.
+
+11. REGRAS DE DESENVOLVIMENTO
+
+Quero que você siga rigorosamente estas regras:
+
+1. Primeiro analise a estrutura completa do projeto.
+2. Identifique a engine, linguagem e arquitetura utilizadas.
+3. Não presuma que o jogo utiliza Unity, Unreal ou Godot sem verificar.
+4. Preserve os sistemas existentes.
+5. Reutilize os componentes que já funcionam.
+6. Não crie arquivos duplicados desnecessariamente.
+7. Não utilize funções inexistentes.
+8. Não entregue códigos incompletos ou pseudocódigo.
+9. Não deixe botões sem funcionalidade.
+10. Não deixe categorias vazias.
+11. Implemente os sistemas de forma integrada.
+12. Teste cada funcionalidade.
+13. Corrija os erros encontrados antes de finalizar.
+
+12. RESULTADO FINAL
+
+Quero que o Futebol Mine receba uma atualização de grande porte, com:
+
+- Novo modo BR Ranqueado.
+- Partidas com 20 jogadores.
+- Avião e sistema de salto.
+- Paraquedas.
+- Mapa 3D completo.
+- Animações realistas dos personagens.
+- Coleta de armas.
+- Sistema de combate.
+- Zona segura.
+- Sistema de patentes.
+- Cinco personagens de futebol licenciados ou alternativas originais.
+- Cinco armas personalizadas.
+- Skins evolutivas.
+- Três camisetas novas.
+- Três calças novas.
+- Loja completa.
+- Inventário.
+- Interface profissional.
+- Multiplayer sincronizado.
+- Correção dos bugs existentes.
+
+INSTRUÇÃO FINAL:
+
+Não quero que você apenas crie telas bonitas que não funcionam. Quero sistemas reais, integrados ao projeto e funcionando.
+
+Se uma funcionalidade depender de um servidor, banco de dados, modelo 3D, animação ou recurso externo, implemente a integração necessária e informe exatamente o que ainda precisa ser fornecido.
+
+Não invente que algo foi implementado se não foi testado.
+
+Ao terminar, apresente:
+
+- Arquivos modificados.
+- Arquivos criados.
+- Funcionalidades implementadas.
+- Bugs corrigidos.
+- Testes realizados.
+- Problemas restantes.
+
+O objetivo é transformar o Futebol Mine em uma experiência Battle Royale original, completa, estável e profissional.
