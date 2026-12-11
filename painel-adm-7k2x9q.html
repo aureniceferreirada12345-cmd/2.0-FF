@@ -374,6 +374,16 @@ button:hover{filter:brightness(1.18)}
 <button class="g" id="vlistb">Ver todos os verificados</button>
 <div id="vlist" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto"></div>
 <button class="g" id="vall">Remover todos os verificados</button>
+
+<h1 class="pt" style="margin-top:18px">Verificado STAFF</h1>
+<div class="box">
+<input id="sid" inputmode="numeric" placeholder="ID do jogador (6 a 10 números)">
+<input id="spw" type="password" autocomplete="off" placeholder="Senha do staff">
+<div class="r"><button id="sadd">Dar STAFF</button><button class="g" id="sdel">Tirar STAFF</button></div>
+<div class="v">O selo STAFF aparece no nome e no perfil do jogador. Precisa da senha para dar ou tirar.</div>
+</div>
+<button class="g" id="slistb">Ver todos os STAFF</button>
+<div id="slist" style="display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto"></div>
 </section>
 
 <section data-tab="Punições" data-title="Punições" data-ic="ban">
@@ -606,6 +616,19 @@ act('vdel',function(){var id=pid('vid');return unverify(id).then(function(){retu
 act('vall',function(b){if(!confirmTwice(b))return;
 return Promise.all([S.child('verified').once('value'),S.child('verTier').once('value')]).then(function(r){var m={};r[0].forEach(function(c){m[c.key]=1});r[1].forEach(function(c){m[c.key]=1});var L=Object.keys(m);
 return Promise.all(L.map(unverify)).then(function(){$('vlist').textContent='';return L.length+' VERIFICADO(S) REMOVIDO(S) ✔'})})});
+
+/* ---------- verificado STAFF (exige senha) ---------- */
+var SPH="009793f86be6ab4f4cabf09903604530095418cdb1549a8848dc25cf9f550931",SPS="k3q9x7m2";
+function staffPw(){var p=String($('spw').value||'');if(!p)throw'DIGITE A SENHA DO STAFF';var h=sha(SPS+'|'+p);for(var i=0;i<2000;i++)h=sha(h+SPS);$('spw').value='';if(h!==SPH)throw'SENHA DO STAFF INCORRETA'}
+function loadStaff(){return S.child('staff').once('value').then(function(s){var ids=verIds(s);
+return Promise.all(ids.map(function(i){return S.child('users/'+i+'/n').once('value').then(function(q){return q.val()},function(){return null}).then(function(n){return{i:i,n:n}})}))}).then(function(L){
+$('slist').textContent='';L.forEach(function(x){var r=document.createElement('div');r.className='vrow';
+var n=document.createElement('span');n.textContent=String(x.n||'SEM NOME').slice(0,24)+' · STAFF';
+var i=document.createElement('b');i.textContent=x.i;var c=document.createElement('button');c.className='g';c.textContent='ESCOLHER';c.onclick=function(){$('sid').value=x.i;say('ID '+x.i+' NO CAMPO. DIGITE A SENHA E TOQUE EM TIRAR STAFF')};
+r.append(n,i,c);$('slist').appendChild(r)});return'STAFF NO SERVIDOR: '+L.length})}
+act('slistb',loadStaff);
+act('sadd',function(){var id=pid('sid');staffPw();return S.child('staff/'+id).set(true).then(function(){return'STAFF ✔ '+id})});
+act('sdel',function(){var id=pid('sid');staffPw();return S.child('staff/'+id).remove().then(function(){return'STAFF REMOVIDO ✔ '+id})});
 
 /* ---------- presentes e codeguin ---------- */
 /* ---------- itens: catálogo e visual vindos do jogo ---------- */
@@ -915,7 +938,7 @@ function rkName(pt){var k=0;for(var j=0;j<RKA.length;j++)if(pt>=RKA[j])k=j;retur
 act('rkgo',function(){if(!RKN)rkInit();var me=sender(),id=$('to').value.trim()?pid('to'):me,k=+$('rksel').value,cs=+$('rkmode').value?1:0,
 pt=$('rkpts').value===''?RKA[k]:Math.floor(+$('rkpts').value);
 if(!(pt>=0&&pt<=99999))throw'PONTOS DE 0 A 99999';
-if(id===me){var w=GW(),fr=w&&(w.__admRank||(cs?w.__mfSetRankCs:w.__mfSetRank));if(!fr)throw'JOGO NÃO ENCONTRADO (O INDEX.HTML DO JOGO PRECISA ESTAR JUNTO DO PAINEL NO APK)';var r=fr(pt,cs);if(!r)throw'NÃO FOI POSSÍVEL APLICAR';return'SUA PATENTE: '+r.n+(cs?' (COMPETITIVO)':'')+' ✔'}
+var w=GW(),fr=id===me&&w&&(w.__admRank||(cs?w.__mfSetRankCs:w.__mfSetRank));if(fr){var r=fr(pt,cs);if(r)return'SUA PATENTE: '+r.n+(cs?' (COMPETITIVO)':'')+' ✔'}
 return S.child('gifts/'+id).push().set({a:pt,t:now(),k:'rk',m:cs,f:me,adm:1}).then(function(){return'PATENTE '+rkName(pt)+(cs?' (COMPETITIVO)':'')+' ENVIADA PARA '+id+' ✔ (APLICA QUANDO ELE ESTIVER ONLINE)'})});
 act('rkcur',function(){if(!RKN)rkInit();var me=sender(),id=$('to').value.trim()?pid('to'):me;
 return S.child('users/'+id).once('value').then(function(s){var v=s.val()||{};if(v.rk==null)return'SEM PATENTE PUBLICADA PARA '+id;return id+': '+(RKN[v.rk]||'?')+' · '+(+v.rp||0)+' PTS (ÚLTIMO LOGIN)'})});
