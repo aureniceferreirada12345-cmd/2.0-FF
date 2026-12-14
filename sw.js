@@ -1,9 +1,15 @@
-/* Mine Fire · sw.js: com internet, sempre confere a versão nova no site; sem internet, abre a última salva. */
-const CACHE = 'minefire-rede-1';
+/* Mine Fire · sw.js v2 */
+const CACHE = 'minefire-rede-2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+  await self.clients.claim();
+  const wins = await self.clients.matchAll({ type: 'window' });
+  wins.forEach(c => { try { c.navigate(c.url); } catch (e) {} });
+})()));
 
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -15,10 +21,9 @@ self.addEventListener('fetch', e => {
     const page = req.mode === 'navigate';
     const saved = async () =>
       (await cache.match(req, { ignoreSearch: true })) ||
-      (page ? await cache.match('index.html') : undefined) ||
-      caches.match(req, { ignoreSearch: true });   /* último recurso: cópia guardada pelo sw anterior */
+      (page ? await cache.match('index.html') : undefined);
     try {
-      const r = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
+      const r = await fetch(req.url, { cache: 'reload', credentials: 'same-origin' });
       if (page && r.redirected) return Response.redirect(r.url);
       if (r.status === 200) {
         e.waitUntil(cache.put(req.url, r.clone()).catch(() => {}));
