@@ -27,29 +27,6 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)save(
 <script data-mf data-ac="0">(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;window.__AC0=A;window.__acs=[];function W(a,b){var c=new A(a,b);window.__acs.push(c);try{var g=c.createGain(),d=c.destination;g.connect(d);c.__g=g;Object.defineProperty(c,'destination',{get:function(){return g},configurable:true});g.gain.value=window.__sndGain?window.__sndGain(c):1}catch(e){}return c}W.prototype=A.prototype;window.AudioContext=W;window.webkitAudioContext=W})();</script>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14173F"><script data-mf data-ac="0">if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")})}</script>
 <meta charset="utf-8">
-<script data-mf id="mfShield">(function(){'use strict';
-var OK_HOSTS=["appassets.androidplatform.net","minefire.pages.dev"];/* coloque aqui seu dominio oficial, ex: ['minefire.com.br'], deixe vazio se nao tiver site proprio */
-var ALLOW_LOCAL=false;/* true so para voce testar em localhost no PC */
-var MSG='NÃO É PERMITIDO COPIAR, SALVAR, EMBUTIR OU RODAR ESTE JOGO FORA DO APP OFICIAL';
-var W=window,D=document,dead=false,CL=/(^|\.)(claude\.ai|claude\.com|claudeusercontent\.com)$/i;
-function okHost(h){if(CL.test(h))return true;for(var i=0;i<OK_HOSTS.length;i++){var o=OK_HOSTS[i];if(h===o||h.slice(-o.length-1)==='.'+o)return true}return false}
-function paint(){try{if(D.getElementById('mfShieldMsg'))return;var r=D.documentElement;r.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#7a0e24"></body>';var d=D.createElement('div');d.id='mfShieldMsg';d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;text-align:center;padding:6vw;background:linear-gradient(160deg,#c21f3d,#7a0e24);font-family:MFPix,Silkscreen,"Arial Black",Impact,sans-serif;font-size:min(5vh,6vw);color:#fff;text-transform:uppercase;pointer-events:auto;touch-action:none';d.textContent=MSG;D.body.appendChild(d)}catch(e){}}
-function kill(){if(dead)return;dead=true;try{W.stop()}catch(e){}paint();try{new MutationObserver(paint).observe(D.documentElement,{childList:true,subtree:true})}catch(e){}}
-function bad(){var p=location.protocol,h=location.hostname,ua=navigator.userAgent||'',i;
-if(p!=='http:'&&p!=='https:'&&p!=='file:')return 1;
-if(!ALLOW_LOCAL&&(h==='localhost'||h==='127.0.0.1'||h==='[::1]'||h==='0.0.0.0'))return 1;
-if(OK_HOSTS.length&&!okHost(h))return 1;
-if(W.top!==W.self){var ao=location.ancestorOrigins,ok=null;
-if(ao&&ao.length){ok=true;for(i=0;i<ao.length;i++){try{if(!okHost(new URL(ao[i]).hostname))ok=false}catch(e){ok=false}}}
-else if(D.referrer){try{ok=okHost(new URL(D.referrer).hostname)}catch(e){}}
-if(ok===false&&OK_HOSTS.length)return 1}
-if(navigator.webdriver===true)return 1;
-return 0}
-if(bad()){kill();return}
-function stop(e){e.preventDefault();e.stopPropagation();return false}
-D.addEventListener('contextmenu',stop,true);
-D.addEventListener('dragstart',stop,true);
-})();</script>
 <script data-mf data-ac="1" id="mfDiag">(function(){var box,n=0,list=[];function show(m){if(/ServiceWorker|ResizeObserver|Script error\.?$/i.test(m))return;if(list.indexOf(m)>=0)return;list.push(m);if(++n>6)return;
 try{if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483647;background:#b00020;color:#fff;font:12px/1.35 monospace;padding:8px;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto';box.onclick=function(){box.style.display='none'};(document.body||document.documentElement).appendChild(box)}
 box.style.display='block';box.textContent=(box.textContent?box.textContent+'\n':'ERRO DO JOGO (mande print):\n')+m}catch(e){}}
