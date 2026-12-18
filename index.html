@@ -11278,7 +11278,7 @@ if(c==='auth/email-already-in-use')return'ESTE E-MAIL JÁ TEM CONTA. TOQUE EM EN
 if(c==='auth/weak-password')return'SENHA MUITO FRACA (MÍNIMO 6 CARACTERES)';
 if(c==='auth/too-many-requests')return'MUITAS TENTATIVAS. AGUARDE UM POUCO';
 if(/PERMISSION_DENIED/i.test(m)||/permission/i.test(c))return'SEM PERMISSÃO NO BANCO. CONFIRA AS REGRAS DO FIREBASE';
-return'ERRO, TENTE DE NOVO'}
+return'ERRO, TENTE DE NOVO ('+String(c||m||e).slice(0,70)+')'}
 function mark(u,t,h){wr('mf_gu',u.uid);wr('mf_gt',String(t));wr('mf_gh',h);lastH=h;
 wr('mc_acck',String(u.uid).replace(/[^A-Za-z0-9]/g,'').slice(0,16).toUpperCase());rm('mf_guest');rm('mf_lo');
 var n=String(u.displayName||String(u.email||'').split('@')[0]).split(' ')[0].toUpperCase().replace(/[<>&"]/g,'').slice(0,14);if(n)wr('mf_gl',JSON.stringify({n:n}))}
